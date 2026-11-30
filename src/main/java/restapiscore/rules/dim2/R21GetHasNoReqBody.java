@@ -9,6 +9,7 @@ import restapiscore.spec.OperationRef;
 
 /**
  * R2.1 GET has no request body.
+ * GET must be used to retrieve a representation of a resource, GET request message may contain headers but no body (Massé 2011, page 24).
  *
  * <p>Element: each GET operation. Compliant if no {@code requestBody} is declared.
  *

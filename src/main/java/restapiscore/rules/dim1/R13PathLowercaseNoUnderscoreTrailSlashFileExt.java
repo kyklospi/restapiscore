@@ -13,6 +13,8 @@ import java.util.List;
 
 /**
  * Rule R1.3: Path uses lowercase letters, no underscore, no file extension, no trailing slash.
+ * Underscores should not be used in URIs, a trailing forward slash should not be included in URIs (Massé 2011, page 12),
+ * Lowercase letters should be preferred in URI paths, file extensions should not be included in URIs (Massé 2011, page 13).
  *
  * <p>Element: each path. Compliant if every path segment has lowercase letters, no underscore as a word separator,
  * and no file extension such as {@code .json}. The path must not have a trailing slash {@code /} (the root path {@code /} is allowed).

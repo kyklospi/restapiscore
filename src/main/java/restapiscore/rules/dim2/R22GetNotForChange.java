@@ -15,7 +15,7 @@ import java.util.List;
  *
  * <p>Element: each GET operation. Compliant if no literal segment nor the operationId starts with a change verb from the verb list.
  *
- * <p>Heuristic: a segment "starts with a change verb" when its first word (split at hyphens, underscores and camelCase
+ * <p>Technique: a segment "starts with a change verb" when its first word (split at hyphens, underscores and camelCase
  * humps) equals a verb, so {@code GET /deleteUser}, {@code GET /users/{id}/delete} are violations while {@code settings} is not.
  *
  * <p>Known false positives: nouns that are also verbs ({@code /put} as in golf).

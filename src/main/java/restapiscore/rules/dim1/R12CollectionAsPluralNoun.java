@@ -12,16 +12,18 @@ import java.util.List;
 
 /**
  * Rule R1.2: Collections use plural nouns.
+ * A plural noun should be used for collection names (Massé 2011, page 17)
  *
  * <p>Element: each literal path segment that is directly followed by a {@code {param}} segment, for example
  * {@code users} in {@code /users/{id}}. Compliant if the last word of the segment is plural.
  *
- * <p>Heuristic for English plurals: the last word ends with "s" or is in the irregular plural list, and it is
+ * <p>Technique for English plurals: the last word ends with "s" or is in the irregular plural list, and it is
  * not in the list of singular words ending with "s".
  *
  * <p>Known limits: a collection without an item path ({@code /users} only) is not checked,
  * a single resource such as {@code /users/{id}/profile} is skipped,
  * plural forms that are not in the lists ({@code /cacti}) fail, and non-English resource names are not supported.
+ * @see <a href="https://archive.org/details/restapidesignrul0000mass">Massé 2011</a>
  */
 public class R12CollectionAsPluralNoun implements Rule {
     private static final String RULE_ID = "R1.2";
