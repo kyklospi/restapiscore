@@ -18,7 +18,7 @@ public record RuleResult(String ruleId, Score score, int checked, int compliant,
     public RuleResult {
         violations = violations == null ? List.of() : List.copyOf(violations);
 
-        if (score.equals(Score.NA)) {
+        if (score == Score.NA) {
             note = "Nothing was checked";
         } else if (note == null || note.isBlank()) {
             note = compliant + " of " + checked + " elements are compliant.";

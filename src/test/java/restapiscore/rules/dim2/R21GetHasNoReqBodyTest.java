@@ -56,7 +56,9 @@ class R21GetHasNoReqBodyTest {
     void emptyFileChecksNothing() throws Exception {
         RuleResult result = run("empty.yaml");
         assertEquals(0, result.checked());
+        assertEquals(0, result.compliant());
         assertTrue(result.violations().isEmpty());
         assertEquals(Score.NA, result.score());
+        assertEquals("Nothing was checked", result.note());
     }
 }

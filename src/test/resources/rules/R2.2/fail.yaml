@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: R2.2 fail
+  version: 1.0.0
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      responses:
+        '200':
+          description: OK
+    post:
+      operationId: deleteUserByPost
+      responses:
+        '201':
+          description: Created
+  /accounts:
+    get:
+      operationId: deleteAccount
+      responses:
+        '200':
+          description: OK
+  /users/{id}/delete:
+    get:
+      operationId: getUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /users/{id}/remove:
+    get:
+      operationId: removeUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /users/{id}/create:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK

@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: {title: t, version: "1"}
+info: {title: R2.1 pass, version: "1"}
 paths:
   /users:
     get:

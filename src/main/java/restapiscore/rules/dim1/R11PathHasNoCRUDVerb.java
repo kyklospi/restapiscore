@@ -17,7 +17,9 @@ import java.util.List;
  *
  * <p>Heuristic: a segment "starts with a CRUD verb" when its first word (split at hyphens, underscores and camelCase
  * humps) equals a verb, so {@code getUsers} and {@code get-users} are violations while {@code settings} and
- * {@code addresses} are not. Known false positives: nouns that are also verbs ({@code /run}, {@code /set},
+ * {@code addresses} are not.
+ *
+ * <p>Known false positives: nouns that are also verbs ({@code /run}, {@code /set},
  * {@code /check} as in bank checks, {@code /list} as in a shopping list).
  */
 public class R11PathHasNoCRUDVerb implements Rule {

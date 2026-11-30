@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: {title: Fixture, version: "1"}
+info: {title: R1.1 fail, version: "1"}
 paths:
   /getUsers: {get: {responses: {'200': {description: OK}}}}
   /users/create: {post: {responses: {'200': {description: OK}}}}
