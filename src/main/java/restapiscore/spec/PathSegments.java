@@ -36,6 +36,17 @@ public class PathSegments {
     }
 
     /**
+     * Checks if a path ends with a parameter.
+     * e.g. /users/{userId} ends with a parameter. '/' does not end with a parameter.
+     * @param path the path to check
+     * @return true if the path ends with a parameter
+     */
+    public static boolean endsWithParameter(String path) {
+        List<String> segments = split(path);
+        return !segments.isEmpty() && isParameter(segments.getLast());
+    }
+
+    /**
      * Returns the literal segments of a path, i.e. the segments that are not parameters.
      * e.g. from /users/{userId}/orders, the literal segments are 'users' and 'orders'.
      * @param path the path to split
@@ -49,6 +60,18 @@ public class PathSegments {
             }
         }
         return result;
+    }
+
+    /**
+     * Returns the last literal segment of a path.
+     * e.g. from /users/{userId}/login, 'login' is the last literal segment, but 'users' is not.
+     * from '/' there is no last literal segment, so null is returned.
+     * @param path the path to split
+     * @return the last literal segment
+     */
+    public static String lastLiteralSegment(String path) {
+        List<String> literals = literalSegments(path);
+        return literals.isEmpty() ? null : literals.getLast();
     }
 
     /**

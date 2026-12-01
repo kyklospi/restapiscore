@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info: { title: R2.3 fail, version: "1" }
+paths:
+  /users:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses: { "201": { description: created } }
+  /orders:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses: { "200": { description: ok } }
+  /items:
+    post:
+      responses:
+        default:
+          description: default
+  /users/{id}/orders:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses: {}
+  /accounts/{id}:
+    post:
+      responses: { "201": { description: created } }
+  /users/search:
+    post:
+      responses: { "201": { description: created } }
+  /:
+    post:
+      responses: { "201": { description: created } }

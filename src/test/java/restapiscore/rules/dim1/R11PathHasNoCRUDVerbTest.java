@@ -13,7 +13,6 @@ import java.net.URL;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -74,6 +73,6 @@ class R11PathHasNoCRUDVerbTest {
         List<String> pointers = result.violations().stream()
                 .map(v -> v.location().pointer()).toList();
 
-        assertThat(pointers).contains("/paths/~1register~1users~1{id}");
+        assertTrue(pointers.contains("/paths/~1register~1users~1{id}"));
     }
 }

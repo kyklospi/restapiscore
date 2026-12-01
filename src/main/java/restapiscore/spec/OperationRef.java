@@ -27,4 +27,9 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
     public Location location() {
         return new Location(pointer());
     }
+
+    /** Checks whether operation responses contains status code*/
+    public boolean hasResponse(String code) {
+        return operation.getResponses() != null && operation.getResponses().containsKey(code);
+    }
 }

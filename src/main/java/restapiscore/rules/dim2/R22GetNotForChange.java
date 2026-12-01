@@ -74,11 +74,7 @@ public class R22GetNotForChange implements Rule {
      * @return the first literal segment that starts with a change verb, or null if none found
      */
     private String findVerbSegment(String name) {
-        List<String> segments = PathSegments.split(name);
-        for (String segment : segments) {
-            if (PathSegments.isParameter(segment)) {
-                continue;
-            }
+        for (String segment : PathSegments.literalSegments(name)) {
             String firstWord = PathSegments.firstWord(segment);
             if (CHANGE_VERBS.contains(firstWord)) {
                 return segment;

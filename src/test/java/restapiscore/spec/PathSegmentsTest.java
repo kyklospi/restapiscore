@@ -4,20 +4,18 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PathSegmentsTest {
 
     @Test
     void splitsPathIntoSegments() {
-        List<String> segments = PathSegments.split("/users/{id}/orders");
-        assertThat(segments).containsExactly("users", "{id}", "orders");
+      assertEquals(List.of("users", "{id}", "orders"), PathSegments.split("/users/{id}/orders"));
     }
 
     @Test
     void rootPathHasNoSegments() {
-        assertThat(PathSegments.split("/")).isEmpty();
+        assertTrue(PathSegments.split("/").isEmpty());
     }
 
     @Test
@@ -27,9 +25,22 @@ class PathSegmentsTest {
     }
 
     @Test
+    void endsWithParameter() {
+        assertTrue(PathSegments.endsWithParameter("/users/{id}"));
+        assertFalse(PathSegments.endsWithParameter("/users"));
+        assertFalse(PathSegments.endsWithParameter("/"));
+    }
+
+    @Test
     void literalSegmentsSkipParameters() {
-        assertThat(PathSegments.literalSegments("/users/{id}/orders"))
-                .containsExactly("users", "orders");
+        assertEquals(List.of("users", "orders"), PathSegments.literalSegments("/users/{id}/orders"));
+    }
+
+    @Test
+    void lastLiteralSegmentReturnsLastNonParameterSegment() {
+        assertEquals("login", PathSegments.lastLiteralSegment("/users/{userId}/login"));
+        assertNull(PathSegments.lastLiteralSegment("/{id}"));
+        assertNull(PathSegments.lastLiteralSegment("/"));
     }
 
     @Test

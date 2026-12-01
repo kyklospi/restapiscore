@@ -7,7 +7,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Path;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public final class TestUtil {
     private TestUtil() {
@@ -26,12 +26,12 @@ public final class TestUtil {
     }
 
     public static SpecLoader.ParsedResult load(String relativePath) {
-        return new SpecLoader().load(resource(relativePath));
+        return SpecLoader.load(resource(relativePath));
     }
 
     public static ApiModel model(String relativePath) {
         SpecLoader.ParsedResult result = load(relativePath);
-        assertThat(result.openApi()).as("parse " + relativePath + ": " + result.messages()).isNotNull();
+        assertNotNull(result.openApi(), "parse " + relativePath + ": " + result.messages());
         return new ApiModel(result.openApi());
     }
 }
