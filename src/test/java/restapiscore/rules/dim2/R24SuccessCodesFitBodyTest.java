@@ -53,6 +53,8 @@ class R24SuccessCodesFitBodyTest {
         assertEquals("200 response must have a body", v.message());
         assertEquals("204 response must not have a body", result.violations().get(1).message());
         assertEquals("202 response must be on a controller path", result.violations().get(2).message());
+
+        assertEquals(Score.ZERO, result.score());
     }
 
     @Test
