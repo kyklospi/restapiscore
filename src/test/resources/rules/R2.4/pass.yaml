@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info: {title: R2.4 pass, version: "1"}
+paths:
+  /users:
+    get:
+      responses:
+        "200":
+          description: get
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/shared.yaml#/components/schemas/User'
+  /users/{id}:
+    delete:
+      responses:
+        "204":
+          description: delete
+  /confirm:
+    post:
+      responses: {"202": {description: accepted}}

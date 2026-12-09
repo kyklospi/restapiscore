@@ -10,7 +10,7 @@ import restapiscore.spec.OperationRef;
 import restapiscore.spec.PathSegments;
 
 /**
- * R2.3 POST is used for creating a resource in a collection with HTTP response status code 201.
+ * Rule R2.3: POST is used for creating a resource in a collection with HTTP response status code 201.
  * POST must be used to create a new resource in a collection (Massé 2011, page 26),
  * 201 ("Created") must be used to indicate successful resource creation (Massé 2011, page 28).
  * POST is used for creating a new resource that has yet to be identified by the origin server (RFC 9110, section 9.3.3).

@@ -9,7 +9,7 @@ import restapiscore.spec.*;
 import java.util.List;
 
 /**
- * R2.2 GET is not used for change actions.
+ * Rule R2.2: GET is not used for change actions.
  * GET must not be used to tunnel other methods (Massé 2011, page 24), and it is a safe method that must not change state (RFC 9110, section 9.2.1).
  * R1.1 reports CRUD verbs in a path for every method, so GET /deleteUser fails both rules on purpose.
  *

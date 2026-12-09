@@ -3,13 +3,13 @@ package restapiscore.spec;
 import java.util.List;
 
 /**
- * This class holds the action verbs shared by rules R1.1 and R2.3.
+ * This class holds the action verbs shared by rules R1.1, R2.3, and R2.4.
  */
 public class ActionVerbs {
     /**
      * Action verbs are allowed only as the last segment to identify a controller resource (Massé 2011, page 16-17).
      * Controller resource models an action that does not fit the CRUD methods.
-     * R1.1 and R2.3 use this list.
+     * R1.1, R2.3, R2.4 use this list.
      * e.g. /students/morgan/register is allowed, but /register/students/morgan is not.
      * @see <a href="https://archive.org/details/restapidesignrul0000mass">Massé 2011</a>
      */

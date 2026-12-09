@@ -5,6 +5,13 @@ info:
 paths: {}
 components:
   schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
     Error:
       type: object
       properties:

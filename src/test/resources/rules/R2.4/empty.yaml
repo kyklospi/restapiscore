@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info: {title: R2.4 empty, version: "1"}
+paths:
+  /users:
+    get:
+      responses:
+        default:
+          description: default
+  /search:
+    post:
+      responses:
+        '203':
+          description: non authoritative information
+  /users/{id}:
+    delete:
+      responses:
+        '2XX':
+          description: success code range
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/shared.yaml#/components/schemas/User'
