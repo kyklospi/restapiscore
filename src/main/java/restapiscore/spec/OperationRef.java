@@ -2,7 +2,11 @@ package restapiscore.spec;
 
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.parameters.Parameter;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * One operation of the API together with its method, path and JSON pointer.
@@ -45,5 +49,61 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
             return response.getContent() != null && !response.getContent().isEmpty();
         }
         return false;
+    }
+
+    /** Checks whether path item has a path parameter. */
+    public List<Parameter> pathItemPathParameters() {
+        List<Parameter> pathParams = new ArrayList<>();
+        if (pathItem.getParameters() == null) {
+            return pathParams;
+        }
+        for (Parameter param : pathItem.getParameters()) {
+            if (param.getIn() != null && param.getIn().equals("path")) {
+                pathParams.add(param);
+            }
+        }
+        return pathParams;
+    }
+
+    /** Checks whether operation has a path parameter. */
+    public List<Parameter> operationPathParameters() {
+        List<Parameter> pathParams = new ArrayList<>();
+        if (operation.getParameters() == null) {
+            return pathParams;
+        }
+        for (Parameter param : operation.getParameters()) {
+            if (param.getIn() != null && param.getIn().equals("path")) {
+                pathParams.add(param);
+            }
+        }
+        return pathParams;
+    }
+
+    /** Checks whether path item has a query parameter. */
+    public List<Parameter> pathItemQueryParameters() {
+        List<Parameter> queryParams = new ArrayList<>();
+        if (pathItem.getParameters() == null) {
+            return queryParams;
+        }
+        for (Parameter param : pathItem.getParameters()) {
+            if (param.getIn() != null && param.getIn().equals("query")) {
+                queryParams.add(param);
+            }
+        }
+        return queryParams;
+    }
+
+    /** Checks whether operation has a query parameter. */
+    public List<Parameter> operationQueryParameters() {
+        List<Parameter> queryParams = new ArrayList<>();
+        if (operation.getParameters() == null) {
+            return queryParams;
+        }
+        for (Parameter param : operation.getParameters()) {
+            if (param.getIn() != null && param.getIn().equals("query")) {
+                queryParams.add(param);
+            }
+        }
+        return queryParams;
     }
 }

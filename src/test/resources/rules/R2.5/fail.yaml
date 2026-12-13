@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info: { title: R2.5 fail, version: "1" }
+paths:
+  /users:
+    get:
+      summary: List users (query parameter, no 400)
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: A list of users
+  /users/{id}:
+    get:
+      summary: Get a user (path parameter, no 404)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: A user by id
+    put:
+      summary: Replace a user (path parameter and request body, no 404)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: The user was replaced
+        "400":
+          description: The request body is invalid
+    patch:
+      summary: Update a user (both 400 and 404 missing, so not compliant)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: The user was updated
+  /orders:
+    get:
+      summary: List orders (query parameter with 4XX)
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "4XX":
+          description: Any client error
+  /orders/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Get an order (path parameter, no 404)
+      responses:
+        "200":
+          description: An order by id

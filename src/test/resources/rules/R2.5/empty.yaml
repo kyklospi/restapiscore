@@ -1,0 +1,21 @@
+openapi: 3.0.3
+info: {title: R2.5 empty, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: A list of users
+  /orders:
+    get:
+      parameters:
+        - name: X-Request-Id
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A list of orders
+        "4XX":
+          description: Any client error
