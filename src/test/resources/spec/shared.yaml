@@ -12,6 +12,13 @@ components:
           type: string
         name:
           type: string
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        amount:
+          type: number
     Error:
       type: object
       properties:

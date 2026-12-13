@@ -1,0 +1,32 @@
+package restapiscore.rules;
+
+import restapiscore.rules.dim1.R11PathHasNoCRUDVerb;
+import restapiscore.rules.dim1.R12CollectionAsPluralNoun;
+import restapiscore.rules.dim1.R13PathLowercaseNoUnderscoreTrailSlashFileExt;
+import restapiscore.rules.dim2.*;
+
+import java.util.List;
+
+/**
+ * The complete rule catalogue in catalogue order.
+ */
+public class RuleRegistry {
+
+    /**
+     * Returns all rules in catalogue order.
+     *
+     * @return all rules in catalogue order
+     */
+    public static List<Rule> all() {
+        return List.of(
+                new R11PathHasNoCRUDVerb(),
+                new R12CollectionAsPluralNoun(),
+                new R13PathLowercaseNoUnderscoreTrailSlashFileExt(),
+                new R21GetHasNoReqBody(),
+                new R22GetNotForChange(),
+                new R23PostCreateWith201(),
+                new R24SuccessCodesFitBody(),
+                new R25ClientErrorsFitReqParams()
+        );
+    }
+}

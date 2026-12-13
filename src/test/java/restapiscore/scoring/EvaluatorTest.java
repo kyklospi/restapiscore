@@ -1,0 +1,92 @@
+package restapiscore.scoring;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import restapiscore.config.Config;
+import restapiscore.rules.RuleResult;
+import restapiscore.rules.Score;
+import restapiscore.spec.ApiModel;
+import restapiscore.spec.SpecLoader;
+
+import java.net.URL;
+import java.nio.file.Path;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class EvaluatorTest {
+    private List<RuleResult> run(String fileName) throws Exception {
+        URL resource = getClass().getResource("/rules/scoring/" + fileName);
+        assertNotNull(resource);
+        Path file = Path.of(resource.toURI());
+        SpecLoader.ParsedResult result = SpecLoader.load(file);
+
+        URL configUrl = getClass().getResource("/config/test.yaml");
+        Assertions.assertNotNull(configUrl);
+        Config config = Config.loadFromYaml(Path.of(configUrl.toURI()));
+
+        return Evaluator.evaluate(new ApiModel(result.openApi()), config);
+    }
+
+    @Test
+    void passFileHasNoViolationsForAllRules() throws Exception {
+        List<RuleResult> results = run("evaluator-pass.yaml");
+        assertEquals(8, results.size());
+
+        assertEquals("R1.1", results.getFirst().ruleId());
+        assertEquals(3, results.getFirst().checked());
+        assertEquals(3, results.getFirst().compliant());
+        assertEquals(Score.TWO, results.getFirst().score());
+
+        assertEquals("R1.2", results.get(1).ruleId());
+        assertEquals(2, results.get(1).checked());
+        assertEquals(2, results.get(1).compliant());
+        assertEquals(Score.TWO, results.get(1).score());
+
+        assertEquals("R1.3", results.get(2).ruleId());
+        assertEquals(3, results.get(2).checked());
+        assertEquals(3, results.get(2).compliant());
+        assertEquals(Score.TWO, results.get(2).score());
+
+        assertEquals("R2.1", results.get(3).ruleId());
+        assertEquals(3, results.get(3).checked());
+        assertEquals(3, results.get(3).compliant());
+        assertEquals(Score.TWO, results.get(3).score());
+
+        assertEquals("R2.2", results.get(4).ruleId());
+        assertEquals(3, results.get(4).checked());
+        assertEquals(3, results.get(4).compliant());
+        assertEquals(Score.TWO, results.get(4).score());
+
+        assertEquals("R2.3", results.get(5).ruleId());
+        assertEquals(1, results.get(5).checked());
+        assertEquals(1, results.get(5).compliant());
+        assertEquals(Score.TWO, results.get(5).score());
+
+        assertEquals("R2.4", results.get(6).ruleId());
+        assertEquals(4, results.get(6).checked());
+        assertEquals(4, results.get(6).compliant());
+        assertEquals(Score.TWO, results.get(6).score());
+
+        assertEquals("R2.5", results.getLast().ruleId());
+        assertEquals(5, results.getLast().checked());
+        assertEquals(5, results.getLast().compliant());
+        assertEquals(Score.TWO, results.getLast().score());
+    }
+
+    @Test
+    void emptyFileChecksNothingOnAllRules() throws Exception {
+        List<RuleResult> results = run("evaluator-empty.yaml");
+        assertEquals(8, results.size());
+        assertEquals("R1.1", results.getFirst().ruleId());
+        assertEquals("R2.5", results.getLast().ruleId());
+
+        for (RuleResult result : results) {
+            assertEquals(0, result.checked());
+            assertEquals(0, result.compliant());
+            assertTrue(result.violations().isEmpty());
+            assertEquals(Score.NA, result.score());
+            assertEquals("Nothing was checked", result.note());
+        }
+    }
+}
