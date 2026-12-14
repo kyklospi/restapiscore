@@ -3,6 +3,7 @@ package restapiscore.scoring;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import restapiscore.config.Config;
+import restapiscore.rules.Dimension;
 import restapiscore.rules.RuleResult;
 import restapiscore.rules.Score;
 import restapiscore.spec.ApiModel;
@@ -34,41 +35,49 @@ class EvaluatorTest {
         assertEquals(8, results.size());
 
         assertEquals("R1.1", results.getFirst().ruleId());
+        assertEquals(Dimension.D1, results.getFirst().dimension());
         assertEquals(3, results.getFirst().checked());
         assertEquals(3, results.getFirst().compliant());
         assertEquals(Score.TWO, results.getFirst().score());
 
         assertEquals("R1.2", results.get(1).ruleId());
+        assertEquals(Dimension.D1, results.get(1).dimension());
         assertEquals(2, results.get(1).checked());
         assertEquals(2, results.get(1).compliant());
         assertEquals(Score.TWO, results.get(1).score());
 
         assertEquals("R1.3", results.get(2).ruleId());
+        assertEquals(Dimension.D1, results.get(2).dimension());
         assertEquals(3, results.get(2).checked());
         assertEquals(3, results.get(2).compliant());
         assertEquals(Score.TWO, results.get(2).score());
 
         assertEquals("R2.1", results.get(3).ruleId());
+        assertEquals(Dimension.D2, results.get(3).dimension());
         assertEquals(3, results.get(3).checked());
         assertEquals(3, results.get(3).compliant());
         assertEquals(Score.TWO, results.get(3).score());
 
         assertEquals("R2.2", results.get(4).ruleId());
+        assertEquals(Dimension.D2, results.get(4).dimension());
         assertEquals(3, results.get(4).checked());
         assertEquals(3, results.get(4).compliant());
         assertEquals(Score.TWO, results.get(4).score());
 
         assertEquals("R2.3", results.get(5).ruleId());
+        assertEquals(Dimension.D2, results.get(5).dimension());
         assertEquals(1, results.get(5).checked());
         assertEquals(1, results.get(5).compliant());
         assertEquals(Score.TWO, results.get(5).score());
 
         assertEquals("R2.4", results.get(6).ruleId());
+        assertEquals(Dimension.D2, results.get(6).dimension());
         assertEquals(4, results.get(6).checked());
         assertEquals(4, results.get(6).compliant());
         assertEquals(Score.TWO, results.get(6).score());
 
         assertEquals("R2.5", results.getLast().ruleId());
+        assertEquals(Dimension.D2, results.getLast().dimension());
         assertEquals(5, results.getLast().checked());
         assertEquals(5, results.getLast().compliant());
         assertEquals(Score.TWO, results.getLast().score());
