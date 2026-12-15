@@ -11,7 +11,8 @@ import java.util.OptionalDouble;
  */
 public class DimensionScorer {
     /**
-     * Calculates {@code D_d = sum(scores) / (2 * |A_d|) * 100} over the applicable rules {@code A_d}.
+     * Calculates the dimension score {@code D_d} over the applicable rules {@code A_d}.
+     * {@code D_d = sum(scores) / (2 * |A_d|) * 100}
      * The results of other dimensions are ignored.
      *
      * @param dimension the dimension to be calculated
