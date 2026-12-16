@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info: {title: R8.1 pass, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: A list of users
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+        "400":
+          description: The query parameters are invalid
+  /users/{id}:
+    get:
+      summary: Get a user
+      responses:
+        "200":
+          description: The user
+          headers:
+            ETag:
+              schema:
+                type: integer
+        "404":
+          description: The user does not exist
+  /orders:
+    get:
+      summary: List of orders
+      responses:
+        "200":
+          description: A list of orders
+          headers:
+            Expires:
+              schema:
+                type: string
+  /orders/{id}:
+    get:
+      summary: Get an order
+      responses:
+        "200":
+          description: The order
+          headers:
+            last-modified:
+              schema:
+                type: string
+        default:
+          description: Any error
+  /status:
+    get:
+      summary: List of status
+      responses:
+        "200":
+          description: A list of status
+          headers:
+            Date:
+              schema:
+                type: string

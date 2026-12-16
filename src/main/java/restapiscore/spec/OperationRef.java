@@ -38,6 +38,27 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return operation.getResponses() != null && operation.getResponses().containsKey(code);
     }
 
+    /** Checks whether operation responses contains status code with header with name */
+    public boolean hasResponseHeader(String code, String headerName) {
+        if (operation.getResponses() == null) {
+            return false;
+        }
+
+        if (operation.getResponses().containsKey(code)) {
+            ApiResponse response = operation.getResponses().get(code);
+            if (response == null || response.getHeaders() == null || response.getHeaders().isEmpty()) {
+                return false;
+            }
+
+            for (String header: response.getHeaders().keySet()) {
+                if (header.equalsIgnoreCase(headerName)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Checks whether operation response contains status code and has a body. */
     public boolean hasResponseBody(String code) {
         if (operation().getResponses() == null) {
@@ -46,6 +67,9 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
 
         if (operation.getResponses().containsKey(code)) {
             ApiResponse response = operation.getResponses().get(code);
+            if (response == null) {
+                return false;
+            }
             return response.getContent() != null && !response.getContent().isEmpty();
         }
         return false;

@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info: {title: R8.1 empty, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "2XX":
+          description: A list of users
+          headers:
+            X-Rate-Limit:
+              schema:
+                type: string
+    post:
+      summary: Create a user
+      responses:
+        "200":
+          description: A new user
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+  /orders:
+    post:
+      responses:
+        "400":
+          description: Bad request
+  /status/:
+    get:
+      summary: A list of status (default response)
+      responses:
+        default:
+          description: Any response status

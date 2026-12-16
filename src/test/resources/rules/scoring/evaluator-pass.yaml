@@ -12,6 +12,10 @@ paths:
       responses:
         "200":
           description: A list of users
+          headers:
+            Cache-Control:
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -44,6 +48,10 @@ paths:
       responses:
         "200":
           description: The user
+          headers:
+            Expires:
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -91,6 +99,10 @@ paths:
       responses:
         "200":
           description: The order
+          headers:
+            last-modified:
+              schema:
+                type: string
           content:
             application/json:
               schema:

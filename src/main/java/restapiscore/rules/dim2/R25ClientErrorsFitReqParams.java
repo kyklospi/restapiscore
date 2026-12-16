@@ -30,6 +30,8 @@ import java.util.List;
  *
  * <p>Known false negatives: OpenAPI response key {@code default} is for any status code that is not listed, so it counts for both 400 and 404.
  * 400 or 404 may be documented although the API does not return it in practice.
+ * @see <a href="https://archive.org/details/restapidesignrul0000mass">Massé 2011</a>
+ * @see <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.1">RFC 9110 section 15.5.1</a>
  */
 public class R25ClientErrorsFitReqParams implements Rule {
     private static final String RULE_ID = "R2.5";

@@ -32,7 +32,7 @@ class EvaluatorTest {
     @Test
     void passFileHasNoViolationsForAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-pass.yaml");
-        assertEquals(8, results.size());
+        assertEquals(9, results.size());
 
         assertEquals("R1.1", results.getFirst().ruleId());
         assertEquals(Dimension.D1, results.getFirst().dimension());
@@ -76,19 +76,25 @@ class EvaluatorTest {
         assertEquals(4, results.get(6).compliant());
         assertEquals(Score.TWO, results.get(6).score());
 
-        assertEquals("R2.5", results.getLast().ruleId());
-        assertEquals(Dimension.D2, results.getLast().dimension());
-        assertEquals(5, results.getLast().checked());
-        assertEquals(5, results.getLast().compliant());
+        assertEquals("R2.5", results.get(7).ruleId());
+        assertEquals(Dimension.D2, results.get(7).dimension());
+        assertEquals(5, results.get(7).checked());
+        assertEquals(5, results.get(7).compliant());
+        assertEquals(Score.TWO, results.get(7).score());
+
+        assertEquals("R8.1", results.getLast().ruleId());
+        assertEquals(Dimension.D8, results.getLast().dimension());
+        assertEquals(3, results.getLast().checked());
+        assertEquals(3, results.getLast().compliant());
         assertEquals(Score.TWO, results.getLast().score());
     }
 
     @Test
     void emptyFileChecksNothingOnAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-empty.yaml");
-        assertEquals(8, results.size());
+        assertEquals(9, results.size());
         assertEquals("R1.1", results.getFirst().ruleId());
-        assertEquals("R2.5", results.getLast().ruleId());
+        assertEquals("R8.1", results.getLast().ruleId());
 
         for (RuleResult result : results) {
             assertEquals(0, result.checked());
