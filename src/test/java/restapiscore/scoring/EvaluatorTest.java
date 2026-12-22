@@ -98,7 +98,7 @@ class EvaluatorTest {
     @Test
     void emptyFileChecksNothingOnAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-empty.yaml");
-        assertEquals(9, results.size());
+        assertEquals(10, results.size());
         assertEquals("R1.1", results.getFirst().ruleId());
         assertEquals("R8.1", results.getLast().ruleId());
 
