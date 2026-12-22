@@ -1,13 +1,15 @@
 package restapiscore.spec;
 
+import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.responses.ApiResponse;
 import org.junit.jupiter.api.Test;
 import restapiscore.TestUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ApiModelTest {
 
@@ -28,5 +30,47 @@ class ApiModelTest {
         ApiModel model = TestUtil.model("spec/test-api.yaml");
         assertEquals(3, model.operations(PathItem.HttpMethod.GET).size());
         assertEquals(1, model.operations(PathItem.HttpMethod.POST).size());
+    }
+
+    @Test
+    void resolveReturnsResponseWithoutRefAsItIs() {
+        ApiModel model = TestUtil.model("spec/test-api.yaml");
+        ApiResponse response = new ApiResponse().description("inline");
+
+        assertSame(response, model.resolve(response));
+    }
+
+    @Test
+    void resolveReturnsComponentForExistingRef() {
+        ApiModel model = TestUtil.model("spec/test-api.yaml");
+        ApiResponse reference = new ApiResponse().$ref("#/components/responses/Error");
+        ApiResponse expected = model.openApi().getComponents().getResponses().get("Error");
+
+        assertNotNull(model.resolve(reference));
+        assertSame(expected, model.resolve(reference));
+    }
+
+    @Test
+    void resolveReturnsNullForRefWithoutTarget() {
+        ApiModel model = TestUtil.model("spec/test-api.yaml");
+        ApiResponse reference = new ApiResponse().$ref("#/components/responses/DoesNotExist");
+
+        assertNull(model.resolve(reference));
+    }
+
+    @Test
+    void resolveReturnsNullWithoutComponents() {
+        ApiModel model = new ApiModel(new OpenAPI());
+        ApiResponse reference = new ApiResponse().$ref("#/components/responses/NotFound");
+
+        assertNull(model.resolve(reference));
+    }
+
+    @Test
+    void resolveReturnsNullWhenComponentsHaveNoResponses() {
+        ApiModel model = TestUtil.model("spec/no-paths.yaml");
+        ApiResponse reference = new ApiResponse().$ref("#/components/responses/NotFound");
+
+        assertNull(model.resolve(reference));
     }
 }
