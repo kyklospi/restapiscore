@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info: { title: R3.1 fail, version: "1" }
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "400":
+          description: No content at all
+        "500":
+          description: Server error with a schema
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /users/{id}:
+    get:
+      summary: Get a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "400": # Missing target reference
+          $ref: "#/components/responses/DoesNotExist"
+        "404":
+          description: Media type without a schema
+          content:
+            application/json: {}
+        "4XX":
+          description: Range key without content
+        default:
+          description: Default response without content

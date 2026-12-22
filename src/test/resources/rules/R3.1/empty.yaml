@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info: {title: R3.1 empty, version: "1"}
+paths:
+  /status:
+    get:
+      summary: Service status
+      responses:
+        "200":
+          description: The service is running
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "2XX":
+          description: Healthy (range key for success, not an error response)
+        "304":
+          description: Not modified (not an error response)

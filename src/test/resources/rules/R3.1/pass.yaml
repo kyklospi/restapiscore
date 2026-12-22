@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info: {title: R3.1 pass, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "400":
+          description: Invalid parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "5XX":
+          description: Server error (range key)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /users/{id}:
+    get:
+      summary: Get a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          description: Any other error
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  title:
+                    type: string
+  /orders:
+    post:
+      summary: Create an order (error response has two media types, one has a schema)
+      responses:
+        "422":
+          description: The order is unprocessable
+          content:
+            text/plain: {}
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "400":
+          description: Invalid parameters (error response with an empty schema, known false negative)
+          content:
+            application/json:
+              schema: { }
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+  responses:
+    NotFound:
+      description: The resource does not exist
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"

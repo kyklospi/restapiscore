@@ -1,9 +1,11 @@
 package restapiscore.spec;
 
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.responses.ApiResponse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,5 +66,25 @@ public class ApiModel {
 
     public List<OperationRef> operations(PathItem.HttpMethod method) {
         return operations.stream().filter(op -> op.method() == method).toList();
+    }
+
+    /**
+     * Resolves a response that is a reference to a component
+     * @param response the response to check for a reference schema
+     * @return the referenced response, or null if the target does not exist
+     */
+    public ApiResponse resolve(ApiResponse response) {
+        String ref = response.get$ref();
+        if (ref == null) {
+            return response;
+        }
+
+        Components components = openApi.getComponents();
+        if (components == null || components.getResponses() == null) {
+            return null;
+        }
+
+        String name = ref.substring(ref.lastIndexOf("/") + 1);
+        return components.getResponses().get(name);
     }
 }

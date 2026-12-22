@@ -32,7 +32,7 @@ class EvaluatorTest {
     @Test
     void passFileHasNoViolationsForAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-pass.yaml");
-        assertEquals(9, results.size());
+        assertEquals(10, results.size());
 
         assertEquals("R1.1", results.getFirst().ruleId());
         assertEquals(Dimension.D1, results.getFirst().dimension());
@@ -81,6 +81,12 @@ class EvaluatorTest {
         assertEquals(5, results.get(7).checked());
         assertEquals(5, results.get(7).compliant());
         assertEquals(Score.TWO, results.get(7).score());
+
+        assertEquals("R3.1", results.get(8).ruleId());
+        assertEquals(Dimension.D3, results.get(8).dimension());
+        assertEquals(6, results.get(8).checked());
+        assertEquals(0, results.get(8).compliant());
+        assertEquals(Score.ZERO, results.get(8).score());
 
         assertEquals("R8.1", results.getLast().ruleId());
         assertEquals(Dimension.D8, results.getLast().dimension());

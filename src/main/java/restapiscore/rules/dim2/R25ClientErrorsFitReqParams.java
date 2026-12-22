@@ -37,7 +37,7 @@ public class R25ClientErrorsFitReqParams implements Rule {
     private static final String RULE_ID = "R2.5";
     private static final RuleCard CARD = new RuleCard(
             RULE_ID, Dimension.D2, "Client errors are documented",
-            "Massé 2011; RFC 9110 section 15.5.1",
+            "Massé 2011; RFC 9110",
             "Each operation is compliant if it documents 400 (or default) when it takes query parameters or a request body" +
                     " and 404 (or default) when its path has a parameter.",
             "Document 400 for operations with query parameters or request body and 404 for operations with a path parameter."

@@ -4,6 +4,7 @@ import restapiscore.rules.dim1.R11PathHasNoCRUDVerb;
 import restapiscore.rules.dim1.R12CollectionAsPluralNoun;
 import restapiscore.rules.dim1.R13PathLowercaseNoUnderscoreTrailSlashFileExt;
 import restapiscore.rules.dim2.*;
+import restapiscore.rules.dim3.R31ErrorResponseWithSchema;
 import restapiscore.rules.dim8.R81SuccessWithCacheHeaders;
 
 import java.util.List;
@@ -28,6 +29,7 @@ public class RuleRegistry {
                 new R23PostCreateWith201(),
                 new R24SuccessCodesFitBody(),
                 new R25ClientErrorsFitReqParams(),
+                new R31ErrorResponseWithSchema(),
                 new R81SuccessWithCacheHeaders()
         );
     }

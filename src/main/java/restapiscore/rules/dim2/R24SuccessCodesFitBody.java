@@ -34,7 +34,7 @@ public class R24SuccessCodesFitBody implements Rule {
     private static final String RULE_ID = "R2.4";
     private static final RuleCard CARD = new RuleCard(
             RULE_ID, Dimension.D2, "Success responses 200, 202, 204 fit the body requirements",
-            "Massé 2011; RFC 9110 section 15.3.5",
+            "Massé 2011; RFC 9110",
             "Each success response with 200, 202, 204 status code is compliant if it fits the response body requirements.",
             "Document success response 200 with body, 204 without content, and 202 on a path that is a controller."
     );

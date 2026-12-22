@@ -20,7 +20,7 @@ import restapiscore.spec.OperationRef;
  * Header names are case-insensitive (RFC 9110, Section 5.1).
  * The 2XX range key and default do not count as a 200.
  *
- * <p>Known limit: A GET operation with no 200 response, with 2XX range key or default response is not checked.
+ * <p>Known limits: A GET operation with no 200 response, with 2XX range key or default response is not checked.
  *
  * <p>Known false positives: a server may send the header without documenting it, which the tool cannot see.
  *
@@ -31,7 +31,7 @@ public class R81SuccessWithCacheHeaders implements Rule {
     private static final String RULE_ID = "R8.1";
     private static final RuleCard CARD = new RuleCard(RULE_ID, Dimension.D8, "Cache headers are documented",
             "Massé 2011", "Each GET operation is compliant if it documents at least one of Cache-Control, Expires, Date, ETag or Last-Modified.",
-            "Documents Cache-Control, Expires, Date, ETag or Last-Modified header on the 200 response of GET operations");
+            "Document Cache-Control, Expires, Date, ETag or Last-Modified header on the 200 response of GET operations");
 
     private static final String[] CACHE_RESPONSE_HEADERS = {"Cache-Control", "Expires", "Date", "ETag", "Last-Modified"};
 
