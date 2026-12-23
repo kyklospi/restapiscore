@@ -74,6 +74,9 @@ public class ApiModel {
      * @return the referenced response, or null if the target does not exist
      */
     public ApiResponse resolve(ApiResponse response) {
+        if (response == null) {
+            return null;
+        }
         String ref = response.get$ref();
         if (ref == null) {
             return response;

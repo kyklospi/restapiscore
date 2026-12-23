@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info: {title: R3.2 tie, version: "1"}
+paths:
+  /users:
+    get:
+      summary: First schema in document order
+      responses:
+        "400":
+          description: Schema A
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders:
+    get:
+      summary: Second schema, equally common
+      responses:
+        "400":
+          description: Schema B
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorXml"
+components:
+  schemas:
+    Error: { type: object, properties: { code: { type: string } } }
+    ErrorXml: { type: object, properties: { message: { type: string } } }

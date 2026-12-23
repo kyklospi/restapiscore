@@ -1,0 +1,66 @@
+openapi: 3.0.3
+info: { title: R3.2 fail, version: "1" }
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "400":
+          description: Shared schema
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        "400":
+          description: Different schema
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "422":
+          description: Another different schema
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Other"
+  /items:
+    get:
+      summary: List items
+      responses:
+        "400":
+          description: Two media types, the first one has a different schema
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/ErrorXml"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/ProblemResponse"
+components:
+  schemas:
+    Error: { type: object, properties: { code: { type: string } } }
+    ErrorXml: { type: object, properties: { message: { type: string } } }
+    ValidationError: { type: object, properties: { field: { type: string } } }
+    Other: { type: object, properties: { info: { type: string } } }
+    Problem: { type: object, properties: { title: { type: string } } }
+  responses:
+    NotFound:
+      description: The resource does not exist
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ProblemResponse:
+      description: A problem
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Problem"

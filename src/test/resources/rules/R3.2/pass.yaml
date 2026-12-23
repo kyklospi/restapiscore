@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info: {title: R3.2 pass, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "400":
+          description: Invalid parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          description: Any other error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders:
+    post:
+      summary: Create an order
+      responses:
+        "422":
+          description: Two media types, the first one has the shared schema
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/ErrorXml"
+        "500":
+          description: First media type is inline, the second one has the shared schema
+          content:
+            text/plain:
+              schema:
+                type: string
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Error: { type: object, properties: { code: { type: string } } }
+    ErrorXml: { type: object, properties: { message: { type: string } } }
+  responses:
+    NotFound:
+      description: The resource does not exist
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"

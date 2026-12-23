@@ -4,9 +4,9 @@ import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.parameters.Parameter;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+import io.swagger.v3.oas.models.responses.ApiResponses;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * One operation of the API together with its method, path and JSON pointer.
@@ -17,6 +17,10 @@ import java.util.List;
  * @param operation the operation object, for example responses and request body of the {@code post} operation
  */
 public record OperationRef(PathItem.HttpMethod method, String path, PathItem pathItem, Operation operation) {
+    /**
+     * Regex for response error codes 4xx, 5xx, and OpenAPI key 4XX, 5XX and default.
+     */
+    private static final String ERROR_CODES_REGEX = "^(4\\d{2}|5\\d{2}|4XX|5XX|default)$";
 
     /** Human-readable form such as {@code GET /users/{id}}, used as element description in violations. */
     public String describe() {
@@ -73,6 +77,26 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
             return response.getContent() != null && !response.getContent().isEmpty();
         }
         return false;
+    }
+
+    /**
+     * Collects error responses of an operation as a map with error code as the key.
+     * @return the collection of error responses of an operation as a map with the error code as key
+     */
+    public Map<String, ApiResponse> errorResponses() {
+        Map<String, ApiResponse> errorRspMap = new LinkedHashMap<>();
+
+        ApiResponses responses = operation.getResponses();
+        if (responses == null) {
+            return errorRspMap;
+        }
+
+        for (Map.Entry<String, ApiResponse> statusCodeResponseEntry : responses.entrySet()) {
+            if (statusCodeResponseEntry.getKey().matches(ERROR_CODES_REGEX)) {
+                errorRspMap.put(statusCodeResponseEntry.getKey(), statusCodeResponseEntry.getValue());
+            }
+        }
+        return errorRspMap;
     }
 
     /** Checks whether path item has a path parameter. */

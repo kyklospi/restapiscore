@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info: {title: R3.2 single, version: "1"}
+paths:
+  /users:
+    get:
+      summary: Only one error response with a schema reference
+      responses:
+        "400":
+          description: Schema A
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Error: { type: object, properties: { code: { type: string } } }

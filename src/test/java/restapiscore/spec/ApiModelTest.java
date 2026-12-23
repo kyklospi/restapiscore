@@ -51,6 +51,12 @@ class ApiModelTest {
     }
 
     @Test
+    void resolveReturnsNullForNullResponse() {
+        ApiModel model = TestUtil.model("spec/test-api.yaml");
+        assertNull(model.resolve(null));
+    }
+
+    @Test
     void resolveReturnsNullForRefWithoutTarget() {
         ApiModel model = TestUtil.model("spec/test-api.yaml");
         ApiResponse reference = new ApiResponse().$ref("#/components/responses/DoesNotExist");

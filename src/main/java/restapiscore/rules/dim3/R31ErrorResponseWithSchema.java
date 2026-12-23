@@ -1,15 +1,13 @@
 package restapiscore.rules.dim3;
 
-import io.swagger.v3.oas.models.media.Content;
-import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.responses.ApiResponse;
-import io.swagger.v3.oas.models.responses.ApiResponses;
 import restapiscore.config.Config;
 import restapiscore.rules.*;
 import restapiscore.scoring.RuleScorer;
 import restapiscore.spec.ApiModel;
 import restapiscore.spec.Location;
 import restapiscore.spec.OperationRef;
+import restapiscore.spec.ResponseSchemas;
 
 import java.util.Map;
 
@@ -42,11 +40,6 @@ public class R31ErrorResponseWithSchema implements Rule {
             "RFC 9457", "Each error response is compliant if it documents a media type with a schema",
     "Declare at least one media type with a schema on any error response");
 
-    /**
-     * Regex for response error codes and OpenAPI key 4XX, 5XX and default
-     */
-    private static final String ERROR_CODES_REGEX = "^(4\\d{2}|5\\d{2}|4XX|5XX|default)$";
-
     @Override
     public RuleCard card() {
         return CARD;
@@ -56,46 +49,20 @@ public class R31ErrorResponseWithSchema implements Rule {
     public RuleResult evaluate(ApiModel model, Config config) {
         ElementCounter counter = new ElementCounter();
         for (OperationRef op : model.operations()) {
-            ApiResponses responses = op.operation().getResponses();
-            if (responses == null) {
-                continue;
-            }
-            for (Map.Entry<String, ApiResponse> statusCodeResponseEntry : responses.entrySet()) {
-                if (isErrorCode(statusCodeResponseEntry.getKey())) {
-                    ApiResponse errorRsp = model.resolve(statusCodeResponseEntry.getValue());
-                    if (hasSchema(errorRsp)) {
-                        counter.pass();
-                    } else {
-                        String errorCode = statusCodeResponseEntry.getKey();
-                        Location location = new Location(op.pointer() + "/responses/" + errorCode);
-                        counter.fail(new Violation(RULE_ID, location, "error response " + errorCode + " of " + op.describe() + " has no schema"));
-                    }
+            Map<String, ApiResponse> errorRspMap = op.errorResponses();
+
+            for (Map.Entry<String, ApiResponse> errorEntry : errorRspMap.entrySet()) {
+                ApiResponse errorRsp = model.resolve(errorEntry.getValue());
+                if (ResponseSchemas.hasSchema(errorRsp)) {
+                    counter.pass();
+                } else {
+                    String errorCode = errorEntry.getKey();
+                    Location location = new Location(op.pointer() + "/responses/" + errorCode);
+                    counter.fail(new Violation(RULE_ID, location, "error response " + errorCode + " of " + op.describe() + " has no schema"));
                 }
             }
         }
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
         return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D3, null);
-    }
-
-    private boolean isErrorCode(String code) {
-        return code.matches(ERROR_CODES_REGEX);
-    }
-
-    private boolean hasSchema(ApiResponse response) {
-        if (response == null) {
-            return false;
-        }
-
-        Content content = response.getContent();
-        if (content == null || content.isEmpty()) {
-            return false;
-        }
-
-        for (MediaType mediaType : content.values()) {
-            if (mediaType.getSchema() != null) {
-                return true;
-            }
-        }
-        return false;
     }
 }
