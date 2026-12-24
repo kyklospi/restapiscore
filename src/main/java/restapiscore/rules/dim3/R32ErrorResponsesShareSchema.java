@@ -31,8 +31,7 @@ import java.util.Map;
  * <p>Known limits: The rule only compares the error schema signature from {@code $ref} value.
  * Error responses without schema are skipped, because it is already checked by rule R3.1.
  * An error response that has one inline media type and one with a {@code $ref} is checked through the {@code $ref} one.
- * Error responses with only inline schema are not checked.
- * A response {@code $ref} without a target is skipped.
+ * Error responses with only inline schema are not checked. A response {@code $ref} without a target is skipped.
  * A document with only one error response that has a {@code $ref} is always compliant.
  * A document without such an error response is not applicable (NA).
  *

@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info: {title: R3.3 empty, version: "1"}
+paths:
+  /status:
+    get:
+      summary: Service status
+      responses:
+        "200":
+          description: The service is running
+  /items:
+    get:
+      summary: Error responses that are not checked
+      responses:
+        "400":
+          description: Inline schema only
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+        "404":
+          description: No content, checked by R3.1
+  /users/inactive:
+    get:
+      summary: References without a target
+      responses:
+        "403":
+          $ref: "#/components/responses/DoesNotExist"
+        "500":
+          description: Schema reference without a target
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DoesNotExist"

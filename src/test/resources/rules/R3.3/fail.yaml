@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info: { title: R3.3 fail, version: "1" }
+paths:
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        "400":
+          description: Message but no code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoCode"
+        "404":
+          description: Schema without properties
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bare"
+        "422":
+          description: Code but no message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoMessage"
+        "500":
+          description: Names that are not in the default lists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OtherNames"
+  /items:
+    get:
+      summary: List items
+      responses:
+        "400":
+          description: Two media types, the first one has no code
+          content:
+            application/xml:
+              schema:
+                $ref: "#/components/schemas/NoCode"
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      properties:
+        status: { type: integer }
+        title: { type: string }
+    NoCode:
+      type: object
+      properties:
+        title: { type: string }
+        detail: { type: string }
+    NoMessage:
+      type: object
+      properties:
+        status: { type: integer }
+    OtherNames:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+    Bare:
+      type: object

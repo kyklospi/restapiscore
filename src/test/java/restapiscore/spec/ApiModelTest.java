@@ -2,6 +2,7 @@ package restapiscore.spec;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import org.junit.jupiter.api.Test;
 import restapiscore.TestUtil;
@@ -78,5 +79,35 @@ class ApiModelTest {
         ApiResponse reference = new ApiResponse().$ref("#/components/responses/NotFound");
 
         assertNull(model.resolve(reference));
+    }
+
+    @Test
+    void resolveSchemaReturnsComponentForExistingRef() {
+        ApiModel model = TestUtil.model("spec/test-api.yaml");
+        Schema expected = model.openApi().getComponents().getSchemas().get("Error");
+
+        assertNotNull(expected);
+        assertSame(expected, model.resolveSchema("#/components/schemas/Error"));
+    }
+
+    @Test
+    void resolveSchemaReturnsNullForRefWithoutTarget() {
+        ApiModel model = TestUtil.model("spec/test-api.yaml");
+
+        assertNull(model.resolveSchema("#/components/schemas/DoesNotExist"));
+    }
+
+    @Test
+    void resolveSchemaReturnsNullWithoutComponents() {
+        ApiModel model = new ApiModel(new OpenAPI());
+
+        assertNull(model.resolveSchema("#/components/schemas/Error"));
+    }
+
+    @Test
+    void resolveSchemaReturnsNullWhenComponentsHaveNoSchemas() {
+        ApiModel model = TestUtil.model("spec/no-paths.yaml");
+
+        assertNull(model.resolveSchema("#/components/schemas/Error"));
     }
 }

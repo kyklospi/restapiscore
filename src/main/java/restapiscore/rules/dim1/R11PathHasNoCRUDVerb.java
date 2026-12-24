@@ -19,7 +19,8 @@ import java.util.List;
  * humps) equals a verb, so {@code getUsers} and {@code get-users} are violations while {@code settings} and
  * {@code addresses} are not. {@code /search/repositories} is a violation, because an action verb is not the last segment,
  * and {@code /users/search} is not a violation.
- * A controller whose verb is not in {@code ActionVerbs}, such as {@code /orders/export}, is not recognized as a controller.
+ *
+ * <p>Known limits: a controller whose verb is not in {@code ActionVerbs}, such as {@code /orders/export}, is not recognized as a controller.
  *
  * <p>Known false positives: nouns that are also verbs ({@code /post} as in blog post, {@code /load} as in power load).
  * @see <a href="https://archive.org/details/restapidesignrul0000mass">Massé 2011</a>

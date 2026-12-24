@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info: {title: R3.3 pass, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "400":
+          description: Code and message with the default names
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          description: Any other error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /orders:
+    post:
+      summary: Create an order
+      responses:
+        "422":
+          description: First media type is inline, the second one has a schema reference
+          content:
+            text/plain:
+              schema:
+                type: string
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+
+components:
+  schemas:
+    Problem:
+      type: object
+      properties:
+        status: { type: integer }
+        title: { type: string }
+        detail: { type: string }
+    ProblemUpper:
+      type: object
+      properties:
+        Status: { type: integer }
+        Detail: { type: string }
+  responses:
+    NotFound:
+      description: The resource does not exist (names in capital letters, compared case-insensitively)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ProblemUpper"

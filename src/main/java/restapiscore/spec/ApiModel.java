@@ -5,6 +5,7 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 
 import java.util.ArrayList;
@@ -89,5 +90,19 @@ public class ApiModel {
 
         String name = ref.substring(ref.lastIndexOf("/") + 1);
         return components.getResponses().get(name);
+    }
+
+    /**
+     * Resolves a schema from a reference
+     * @param reference the reference that indicates the schema
+     * @return the referenced schema, or null if there is no component schema
+     */
+    public Schema resolveSchema(String reference) {
+        Components components = openApi.getComponents();
+        if (components == null || components.getSchemas() == null) {
+            return null;
+        }
+        String name = reference.substring(reference.lastIndexOf("/") + 1);
+        return components.getSchemas().get(name);
     }
 }
