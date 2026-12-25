@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info: {title: R3.4 empty, version: "1"}
+paths:
+  /status:
+    get:
+      summary: Service status
+      responses:
+        "200":
+          description: The service is running
+          content:
+            application/json:
+              schema:
+                type: object
+  /items:
+    get:
+      summary: Error responses that are not checked
+      responses:
+        "404":
+          description: No content, checked by R3.1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /users/inactive:
+    get:
+      summary: Reference without a target
+      responses:
+        "403":
+          $ref: "#/components/responses/DoesNotExist"
+components:
+  responses:
+    Unauthorized:
+      description: No content, checked by R3.1

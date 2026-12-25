@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info: { title: R3.4 fail, version: "1" }
+paths:
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        "400":
+          description: Plain JSON
+          content:
+            application/json:
+              schema:
+                type: object
+        "404":
+          description: Plain XML
+          content:
+            application/xml:
+              schema:
+                type: object
+        "422":
+          description: Plain text
+          content:
+            text/plain:
+              schema:
+                type: string
+        "500":
+          description: A problem media type that is not in the list
+          content:
+            application/problem+yaml:
+              schema:
+                type: object
+  /items:
+    get:
+      summary: List items
+      responses:
+        "400":
+          description: Two media types, none of them is a problem type
+          content:
+            application/json:
+              schema:
+                type: object
+            application/xml:
+              schema:
+                type: object
+        "404":
+          description: Wildcard type counts as violation
+          content:
+            "application/*":
+              schema:
+                type: object

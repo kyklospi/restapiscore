@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info: {title: R3.4 partial, version: "1"}
+paths:
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        "400":
+          description: Problem media type
+          content:
+            application/problem+json:
+              schema:
+                type: object
+        "404":
+          description: Problem media type
+          content:
+            application/problem+xml:
+              schema:
+                type: object
+        "500":
+          description: Plain JSON, the only violation
+          content:
+            application/json:
+              schema:
+                type: object

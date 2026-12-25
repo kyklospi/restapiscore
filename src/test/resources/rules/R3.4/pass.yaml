@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info: {title: R3.4 pass, version: "1"}
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "400":
+          description: Problem media type, JSON
+          content:
+            application/problem+json:
+              schema:
+                type: object
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          description: Capital letters and a parameter after the media type
+          content:
+            "Application/Problem+JSON; charset=utf-8":
+              schema:
+                type: object
+  /orders:
+    post:
+      summary: Create an order
+      responses:
+        "422":
+          description: First media type is not a problem type, the second one is
+          content:
+            text/plain:
+              schema:
+                type: string
+            application/problem+json:
+              schema:
+                type: object
+components:
+  responses:
+    NotFound:
+      description: The resource does not exist (problem media type, XML)
+      content:
+        application/problem+xml:
+          schema:
+            type: object

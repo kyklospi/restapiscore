@@ -6,6 +6,8 @@ import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ResponseSchemasTest {
@@ -86,5 +88,67 @@ class ResponseSchemasTest {
                         .addMediaType("application/json", withRef("#/components/schemas/Error")));
 
         assertEquals("#/components/schemas/ErrorXml", ResponseSchemas.firstSchemaRef(response));
+    }
+
+    @Test
+    void mediaTypeNamesIsEmptyForNullResponse() {
+        assertTrue(ResponseSchemas.mediaTypeNames(null).isEmpty());
+    }
+
+    @Test
+    void mediaTypeNamesIsEmptyWithoutContent() {
+        assertTrue(ResponseSchemas.mediaTypeNames(new ApiResponse()).isEmpty());
+    }
+
+    @Test
+    void mediaTypeNamesIsEmptyForEmptyContent() {
+        ApiResponse response = new ApiResponse().content(new Content());
+
+        assertTrue(ResponseSchemas.mediaTypeNames(response).isEmpty());
+    }
+
+    @Test
+    void mediaTypeNamesCollectsAllMediaTypes() {
+        ApiResponse response = new ApiResponse()
+                .content(
+                        new Content()
+                                .addMediaType("text/plain", new MediaType())
+                                .addMediaType("application/json", new MediaType())
+                );
+
+        assertEquals(Set.of("text/plain", "application/json"), ResponseSchemas.mediaTypeNames(response));
+    }
+
+    @Test
+    void mediaTypeNamesIgnoresParameterAfterSemicolon() {
+        ApiResponse response = new ApiResponse()
+                .content(
+                        new Content().addMediaType("application/problem+json; charset=utf-8", new MediaType())
+                );
+
+        assertEquals(Set.of("application/problem+json"), ResponseSchemas.mediaTypeNames(response));
+    }
+
+    @Test
+    void mediaTypeNamesIsLowerCaseAndTrimmed() {
+        ApiResponse response = new ApiResponse()
+                .content(
+                        new Content().addMediaType(" Application/Problem+JSON ;charset=utf-8", new MediaType())
+                );
+
+        assertEquals(Set.of("application/problem+json"), ResponseSchemas.mediaTypeNames(response));
+    }
+
+    @Test
+    void mediaTypeNamesMergesSameMediaTypeWithAndWithoutParameter() {
+        ApiResponse response = new ApiResponse()
+                .content(
+                        new Content()
+                                .addMediaType("application/json", new MediaType())
+                                .addMediaType("application/json; charset=utf-8", new MediaType())
+                );
+
+        assertEquals(1, ResponseSchemas.mediaTypeNames(response).size());
+        assertTrue(ResponseSchemas.mediaTypeNames(response).contains("application/json"));
     }
 }

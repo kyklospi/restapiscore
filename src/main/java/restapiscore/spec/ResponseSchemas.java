@@ -3,6 +3,10 @@ package restapiscore.spec;
 import io.swagger.v3.oas.models.media.Content;
 import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Utility class for response schemas.
@@ -56,5 +60,30 @@ public class ResponseSchemas {
             }
         }
         return null;
+    }
+
+    /**
+     * Collects all media type names before ';' of the given response. The names are trimmed and lowercased.
+     * @param response the response from which the media types should be collected
+     * @return a set of media types of the given response, or an empty set if there is none
+     */
+    public static Set<String> mediaTypeNames(ApiResponse response) {
+        Set<String> mediaTypeNames = new HashSet<>();
+
+        if (response == null) {
+            return mediaTypeNames;
+        }
+
+        Content content = response.getContent();
+        if (content == null || content.isEmpty()) {
+            return mediaTypeNames;
+        }
+
+        for (String name : content.keySet()) {
+            String nameNorm = StringUtils.substringBefore(name, ";").trim().toLowerCase();
+            mediaTypeNames.add(nameNorm);
+        }
+
+        return mediaTypeNames;
     }
 }
