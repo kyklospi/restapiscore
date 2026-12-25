@@ -1,0 +1,3 @@
+openapi: 3.0.3
+info: {title: R4.1 empty, version: ""}
+paths: {}

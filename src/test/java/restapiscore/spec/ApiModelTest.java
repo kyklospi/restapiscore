@@ -1,9 +1,13 @@
 package restapiscore.spec;
 
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.parameters.Parameter;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+import io.swagger.v3.oas.models.servers.Server;
 import org.junit.jupiter.api.Test;
 import restapiscore.TestUtil;
 
@@ -109,5 +113,83 @@ class ApiModelTest {
         ApiModel model = TestUtil.model("spec/no-paths.yaml");
 
         assertNull(model.resolveSchema("#/components/schemas/Error"));
+    }
+
+    @Test
+    void resolveParameterReturnsNullForNullParameter() {
+        ApiModel model = new ApiModel(new OpenAPI());
+
+        assertNull(model.resolveParameter(null));
+    }
+
+    @Test
+    void resolveParameterReturnsParameterWithoutRefAsItIs() {
+        ApiModel model = new ApiModel(new OpenAPI());
+        Parameter parameter = new Parameter().name("X-API-Version").in("header");
+
+        assertSame(parameter, model.resolveParameter(parameter));
+    }
+
+    @Test
+    void resolveParameterReturnsComponentForExistingRef() {
+        Parameter target = new Parameter().name("X-API-Version").in("header");
+        ApiModel model = new ApiModel(new OpenAPI()
+                .components(new Components().addParameters("ApiVersion", target)));
+
+        assertSame(target, model.resolveParameter(new Parameter().$ref("#/components/parameters/ApiVersion")));
+    }
+
+    @Test
+    void resolveParameterReturnsNullForRefWithoutTarget() {
+        ApiModel model = new ApiModel(new OpenAPI()
+                .components(new Components().addParameters("ApiVersion", new Parameter())));
+
+        assertNull(model.resolveParameter(new Parameter().$ref("#/components/parameters/DoesNotExist")));
+    }
+
+    @Test
+    void resolveParameterReturnsNullWithoutComponents() {
+        ApiModel model = new ApiModel(new OpenAPI());
+
+        assertNull(model.resolveParameter(new Parameter().$ref("#/components/parameters/ApiVersion")));
+    }
+
+    @Test
+    void resolveParameterReturnsNullWhenComponentsHaveNoParameters() {
+        ApiModel model = new ApiModel(new OpenAPI().components(new Components()));
+
+        assertNull(model.resolveParameter(new Parameter().$ref("#/components/parameters/ApiVersion")));
+    }
+
+    @Test
+    void hasInfoVersionIsFalseWithoutInfoOrVersion() {
+        assertFalse(new ApiModel(new OpenAPI()).hasInfoVersion());
+        assertFalse(new ApiModel(new OpenAPI().info(new Info().title("API"))).hasInfoVersion());
+    }
+
+    @Test
+    void hasInfoVersionIsFalseForBlankVersion() {
+        assertFalse(new ApiModel(new OpenAPI().info(new Info().version(""))).hasInfoVersion());
+        assertFalse(new ApiModel(new OpenAPI().info(new Info().version("  "))).hasInfoVersion());
+    }
+
+    @Test
+    void hasInfoVersionIsTrueForVersion() {
+        assertTrue(new ApiModel(new OpenAPI().info(new Info().version("1.0.0"))).hasInfoVersion());
+    }
+
+    @Test
+    void serversAreEmptyWithoutServers() {
+        assertTrue(new ApiModel(new OpenAPI()).servers().isEmpty());
+    }
+
+    @Test
+    void serversAreReturnedInOrder() {
+        ApiModel model = new ApiModel(new OpenAPI().servers(List.of(
+                new Server().url("https://a.example.com"), new Server().url("https://b.example.com"))));
+
+        assertEquals(2, model.servers().size());
+        assertEquals("https://a.example.com", model.servers().getFirst().getUrl());
+        assertEquals("https://b.example.com", model.servers().getLast().getUrl());
     }
 }

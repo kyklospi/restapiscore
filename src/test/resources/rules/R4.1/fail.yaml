@@ -1,0 +1,9 @@
+openapi: 3.0.3
+info: {title: R4.1 fail, version: ""}
+paths:
+  /v2/users:
+    get:
+      summary: Version in the URI, but info.version is blank
+      responses:
+        "200":
+          description: OK

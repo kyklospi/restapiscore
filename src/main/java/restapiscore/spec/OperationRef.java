@@ -99,21 +99,17 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return errorRspMap;
     }
 
-    /** Checks whether path item has a path parameter. */
-    public List<Parameter> pathItemPathParameters() {
-        List<Parameter> pathParams = new ArrayList<>();
-        if (pathItem.getParameters() == null) {
-            return pathParams;
+    /** Collects all parameters from an operation */
+    public List<Parameter> operationParameters() {
+        List<Parameter> opParams = new ArrayList<>();
+        if (operation.getParameters() == null) {
+            return opParams;
         }
-        for (Parameter param : pathItem.getParameters()) {
-            if (param.getIn() != null && param.getIn().equals("path")) {
-                pathParams.add(param);
-            }
-        }
-        return pathParams;
+        opParams.addAll(operation().getParameters());
+        return opParams;
     }
 
-    /** Checks whether operation has a path parameter. */
+    /** Collects path parameters from an operation. */
     public List<Parameter> operationPathParameters() {
         List<Parameter> pathParams = new ArrayList<>();
         if (operation.getParameters() == null) {
@@ -127,13 +123,13 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return pathParams;
     }
 
-    /** Checks whether path item has a query parameter. */
-    public List<Parameter> pathItemQueryParameters() {
+    /** Collects query parameters from an operation. */
+    public List<Parameter> operationQueryParameters() {
         List<Parameter> queryParams = new ArrayList<>();
-        if (pathItem.getParameters() == null) {
+        if (operation.getParameters() == null) {
             return queryParams;
         }
-        for (Parameter param : pathItem.getParameters()) {
+        for (Parameter param : operation.getParameters()) {
             if (param.getIn() != null && param.getIn().equals("query")) {
                 queryParams.add(param);
             }
@@ -141,13 +137,37 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return queryParams;
     }
 
-    /** Checks whether operation has a query parameter. */
-    public List<Parameter> operationQueryParameters() {
+    /** Collects all parameters from a path item */
+    public List<Parameter> pathItemParameters() {
+        List<Parameter> pathItemParams = new ArrayList<>();
+        if (pathItem.getParameters() == null) {
+            return pathItemParams;
+        }
+        pathItemParams.addAll(pathItem.getParameters());
+        return pathItemParams;
+    }
+
+    /** Collects path parameters from a path item has a path parameter. */
+    public List<Parameter> pathItemPathParameters() {
+        List<Parameter> pathParams = new ArrayList<>();
+        if (pathItem.getParameters() == null) {
+            return pathParams;
+        }
+        for (Parameter param : pathItem.getParameters()) {
+            if (param.getIn() != null && param.getIn().equals("path")) {
+                pathParams.add(param);
+            }
+        }
+        return pathParams;
+    }
+
+    /** Collects query parameters from a path item. */
+    public List<Parameter> pathItemQueryParameters() {
         List<Parameter> queryParams = new ArrayList<>();
-        if (operation.getParameters() == null) {
+        if (pathItem.getParameters() == null) {
             return queryParams;
         }
-        for (Parameter param : operation.getParameters()) {
+        for (Parameter param : pathItem.getParameters()) {
             if (param.getIn() != null && param.getIn().equals("query")) {
                 queryParams.add(param);
             }

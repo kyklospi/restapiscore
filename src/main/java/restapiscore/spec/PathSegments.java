@@ -26,6 +26,18 @@ public class PathSegments {
     }
 
     /**
+     * Returns the first segment of the path
+     * @param path the path from which the first segment to be returned
+     * @return the first path segment or null if there is none
+     */
+    public static String firstSegment(String path) {
+        if (!split(path).isEmpty()) {
+            return split(path).getFirst();
+        }
+        return null;
+    }
+
+    /**
      * Checks if a segment is a parameter.
      * e.g. from /users/{userId}, {userId} is a parameter, but 'users' is not.
      * @param segment the segment to check

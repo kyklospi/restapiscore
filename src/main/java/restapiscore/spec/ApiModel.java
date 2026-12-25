@@ -6,7 +6,9 @@ import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.parameters.Parameter;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+import io.swagger.v3.oas.models.servers.Server;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,8 +53,16 @@ public class ApiModel {
         return openApi.getInfo() == null ? new Info() : openApi.getInfo();
     }
 
+    public boolean hasInfoVersion() {
+        return info().getVersion() != null && !info().getVersion().isBlank();
+    }
+
     public String title() {
         return info().getTitle() == null ? "" : info().getTitle();
+    }
+
+    public List<Server> servers() {
+        return openApi.getServers() == null ? List.of() : openApi.getServers();
     }
 
     // paths and operations
@@ -104,5 +114,29 @@ public class ApiModel {
         }
         String name = reference.substring(reference.lastIndexOf("/") + 1);
         return components.getSchemas().get(name);
+    }
+
+    /**
+     * Resolves a parameter that is a reference to a component
+     * @param parameter the parameter to check for a reference schema
+     * @return the referenced parameter, or null if the target does not exist
+     */
+    public Parameter resolveParameter(Parameter parameter) {
+        if (parameter == null) {
+            return null;
+        }
+
+        String ref = parameter.get$ref();
+        if (ref == null) {
+            return parameter;
+        }
+
+        Components components = openApi.getComponents();
+        if (components == null || components.getParameters() == null) {
+            return null;
+        }
+
+        String name = ref.substring(ref.lastIndexOf("/") + 1);
+        return components.getParameters().get(name);
     }
 }

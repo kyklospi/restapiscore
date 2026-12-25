@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info: {title: R4.1 pass, version: "1.0.0"}
+servers:
+  - url: https://v2.api.example.com
+  - url: https://api.example.com/v2
+  - url: https://api.example.com/{version}
+    variables:
+      version:
+        default: stable
+paths:
+  /v2/users:
+    parameters:
+      - name: Api-Version
+        in: header
+        schema:
+          type: string
+    get:
+      summary: List users
+      parameters:
+        - name: X-API-Version
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/vnd.company.v2+json:
+              schema:
+                type: object
+    post:
+      summary: Create a user
+      requestBody:
+        content:
+          "application/vnd.company+json;version=2":
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Created

@@ -8,6 +8,7 @@ import restapiscore.rules.dim3.R31ErrorResponseWithSchema;
 import restapiscore.rules.dim3.R32ErrorResponsesShareSchema;
 import restapiscore.rules.dim3.R33ErrorSchemaWithCodeAndMessage;
 import restapiscore.rules.dim3.R34ErrorResponseMediaType;
+import restapiscore.rules.dim4.R41VersionVisible;
 import restapiscore.rules.dim8.R81SuccessWithCacheHeaders;
 
 import java.util.List;
@@ -36,6 +37,7 @@ public class RuleRegistry {
                 new R32ErrorResponsesShareSchema(),
                 new R33ErrorSchemaWithCodeAndMessage(),
                 new R34ErrorResponseMediaType(),
+                new R41VersionVisible(),
                 new R81SuccessWithCacheHeaders()
         );
     }

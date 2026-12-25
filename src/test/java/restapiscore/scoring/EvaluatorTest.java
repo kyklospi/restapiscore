@@ -32,7 +32,7 @@ class EvaluatorTest {
     @Test
     void passFileHasNoViolationsForAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-pass.yaml");
-        assertEquals(13, results.size());
+        assertEquals(14, results.size());
 
         assertEquals("R1.1", results.getFirst().ruleId());
         assertEquals(Dimension.D1, results.getFirst().dimension());
@@ -106,6 +106,12 @@ class EvaluatorTest {
         assertEquals(0, results.get(11).compliant());
         assertEquals(Score.NA, results.get(11).score());
 
+        assertEquals("R4.1", results.get(12).ruleId());
+        assertEquals(Dimension.D4, results.get(12).dimension());
+        assertEquals(1, results.get(12).checked());
+        assertEquals(0, results.get(12).compliant());
+        assertEquals(Score.ONE, results.get(12).score());
+
         assertEquals("R8.1", results.getLast().ruleId());
         assertEquals(Dimension.D8, results.getLast().dimension());
         assertEquals(3, results.getLast().checked());
@@ -116,11 +122,21 @@ class EvaluatorTest {
     @Test
     void emptyFileChecksNothingOnAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-empty.yaml");
-        assertEquals(13, results.size());
+        assertEquals(14, results.size());
         assertEquals("R1.1", results.getFirst().ruleId());
+
+        assertEquals("R4.1", results.get(12).ruleId());
+        assertEquals(1, results.get(12).checked());
+        assertEquals(0, results.get(12).compliant());
+        assertEquals(1, results.get(12).violations().size());
+
         assertEquals("R8.1", results.getLast().ruleId());
 
-        for (RuleResult result : results) {
+        List<RuleResult> commonResults = results.stream().filter(
+                ruleResult -> !ruleResult.ruleId().equals("R4.1")
+        ).toList();
+
+        for (RuleResult result : commonResults) {
             assertEquals(0, result.checked());
             assertEquals(0, result.compliant());
             assertTrue(result.violations().isEmpty());

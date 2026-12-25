@@ -14,6 +14,18 @@ class PathSegmentsTest {
     }
 
     @Test
+    void firstSegmentReturnsTheFirstSegment() {
+        assertEquals("v2", PathSegments.firstSegment("/v2/users"));
+        assertEquals("users", PathSegments.firstSegment("users"));
+    }
+
+    @Test
+    void firstSegmentIsNullWithoutSegments() {
+        assertNull(PathSegments.firstSegment("/"));
+        assertNull(PathSegments.firstSegment(""));
+    }
+
+    @Test
     void rootPathHasNoSegments() {
         assertTrue(PathSegments.split("/").isEmpty());
     }

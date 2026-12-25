@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info: {title: R4.1 partial, version: "1.0.0"}
+servers:
+  - url: https://api.example.com/v1.2
+paths:
+  /v2abc/users:
+    get:
+      summary: Not a version, the segment is v2abc
+      parameters:
+        - name: version
+          in: query
+          schema:
+            type: string
+        - name: X-Request-Id
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            "application/json;charset=utf-8":
+              schema:
+                type: object
+  /v1.2/orders:
+    get:
+      summary: Not a version, only a major version counts
+      responses:
+        "200":
+          description: OK

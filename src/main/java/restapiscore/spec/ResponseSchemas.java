@@ -64,7 +64,7 @@ public class ResponseSchemas {
 
     /**
      * Collects all media type names before ';' of the given response. The names are trimmed and lowercased.
-     * @param response the response from which the media types should be collected
+     * @param response the response from which the media type names should be collected
      * @return a set of media types of the given response, or an empty set if there is none
      */
     public static Set<String> mediaTypeNames(ApiResponse response) {
