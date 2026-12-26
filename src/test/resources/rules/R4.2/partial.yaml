@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: R4.2 partial
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /v1/users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
+  /v1/products:
+    get:
+      summary: List products
+      responses:
+        "200":
+          description: OK
+  /v1/invoices:
+    get:
+      summary: List invoices
+      responses:
+        "200":
+          description: OK
+  /orders:
+    get:
+      summary: List orders, the version is in a header and not in the path
+      parameters:
+        - name: X-API-Version
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK

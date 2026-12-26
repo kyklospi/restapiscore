@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Version locator
+  version: "1.0.0"
+paths:
+  /none:
+    get:
+      summary: No version, a query parameter named version does not count
+      parameters:
+        - name: version
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+  /orders/v1:
+    get:
+      summary: A version in the second segment is not a prefix
+      responses:
+        "200":
+          description: OK
+  /v1/plain:
+    get:
+      summary: Version in the first path segment
+      responses:
+        "200":
+          description: OK
+  /header-direct:
+    get:
+      summary: Header parameter of the operation
+      parameters:
+        - name: X-API-Version
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /header-pathitem:
+    parameters:
+      - name: Api-Version
+        in: header
+        schema:
+          type: string
+    get:
+      summary: Header parameter of the path item
+      responses:
+        "200":
+          description: OK
+  /header-ref:
+    get:
+      summary: Header parameter by reference
+      parameters:
+        - $ref: "#/components/parameters/ApiVersion"
+      responses:
+        "200":
+          description: OK
+  /media-request:
+    post:
+      summary: Versioned media type in the request body
+      requestBody:
+        content:
+          "application/vnd.company+json;version=2":
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Created
+  /media-ref:
+    get:
+      summary: Versioned media type in a response by reference
+      responses:
+        "200":
+          $ref: "#/components/responses/Versioned"
+components:
+  parameters:
+    ApiVersion:
+      name: X-API-Version
+      in: header
+      schema:
+        type: string
+  responses:
+    Versioned:
+      description: OK
+      content:
+        application/vnd.company.v2+json:
+          schema:
+            type: object

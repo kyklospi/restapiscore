@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Version locator late
+  version: "1.0.0"
+paths:
+  /first:
+    get:
+      summary: The first operation has no version
+      responses:
+        "200":
+          description: OK
+  /second:
+    get:
+      summary: Only this later operation has a version, in a header
+      parameters:
+        - name: X-API-Version
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /third:
+    get:
+      summary: Another later operation, only the media type has a version
+      responses:
+        "200":
+          description: OK
+          content:
+            application/vnd.company.v2+json:
+              schema:
+                type: object

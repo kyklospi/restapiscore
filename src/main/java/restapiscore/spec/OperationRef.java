@@ -99,7 +99,7 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return errorRspMap;
     }
 
-    /** Collects all parameters from an operation */
+    /** Collects all parameters from an operation. */
     public List<Parameter> operationParameters() {
         List<Parameter> opParams = new ArrayList<>();
         if (operation.getParameters() == null) {
@@ -137,7 +137,7 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return queryParams;
     }
 
-    /** Collects all parameters from a path item */
+    /** Collects all parameters from a path item. */
     public List<Parameter> pathItemParameters() {
         List<Parameter> pathItemParams = new ArrayList<>();
         if (pathItem.getParameters() == null) {
@@ -147,7 +147,7 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
         return pathItemParams;
     }
 
-    /** Collects path parameters from a path item has a path parameter. */
+    /** Collects path parameters from a path item. */
     public List<Parameter> pathItemPathParameters() {
         List<Parameter> pathParams = new ArrayList<>();
         if (pathItem.getParameters() == null) {

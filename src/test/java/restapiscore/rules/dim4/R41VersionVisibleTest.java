@@ -45,6 +45,7 @@ class R41VersionVisibleTest {
         assertEquals(0, result.compliant());
         assertEquals(1, result.violations().size());
         assertEquals("/info/version", result.violations().getFirst().location().pointer());
+
         Violation v = result.violations().getFirst();
         assertEquals("R4.1", v.ruleId());
         assertEquals("info.version is missing or blank", v.message());

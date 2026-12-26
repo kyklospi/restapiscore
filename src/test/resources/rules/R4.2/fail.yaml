@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: R4.2 fail
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /v1/users:
+    get:
+      summary: Version in the path only
+      responses:
+        "200":
+          description: OK
+  /orders:
+    get:
+      summary: Version in a header only
+      parameters:
+        - name: X-API-Version
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /products:
+    get:
+      summary: Version in the media type only
+      responses:
+        "200":
+          description: OK
+          content:
+            application/vnd.company.v2+json:
+              schema:
+                type: object
+  /v1/invoices:
+    get:
+      summary: Version in the path and in a header
+      parameters:
+        - name: Api-Version
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
