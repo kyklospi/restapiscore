@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: R5.2 empty
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users, the operation has no parameters
+      responses:
+        "200":
+          description: OK

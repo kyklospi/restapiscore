@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: R5.2 pass
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of users in the response
+          schema:
+            type: integer
+        - name: X-Request-Id
+          in: header
+          description: Id of the request for tracing
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Id of the user
+        schema:
+          type: string
+    get:
+      summary: Get a user
+      parameters:
+        - $ref: "#/components/parameters/Fields"
+      responses:
+        "200":
+          description: OK
+    delete:
+      summary: Delete a user
+      responses:
+        "204":
+          description: No Content
+components:
+  parameters:
+    Fields:
+      name: fields
+      in: query
+      description: Names of the fields that are returned
+      schema:
+        type: string

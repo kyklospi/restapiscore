@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: R5.2 fail
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of users in the response
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+  /users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get a user
+      responses:
+        "200":
+          description: OK
+    delete:
+      summary: Delete a user
+      responses:
+        "204":
+          description: No Content
