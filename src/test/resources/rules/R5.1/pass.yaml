@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: R5.1 pass
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
+    post:
+      description: Creates a new user and returns it.
+      responses:
+        "201":
+          description: Created
+  /orders:
+    get:
+      summary: List orders
+      description: Returns all orders of the current customer.
+      responses:
+        "200":
+          description: OK

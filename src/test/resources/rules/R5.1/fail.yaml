@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: R5.1 fail
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    summary: Users, the path item text is not read by the rule
+    description: Everything about users
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
+    post:
+      responses:
+        "201":
+          description: Created
+  /orders:
+    get:
+      summary: "   "
+      responses:
+        "200":
+          description: OK

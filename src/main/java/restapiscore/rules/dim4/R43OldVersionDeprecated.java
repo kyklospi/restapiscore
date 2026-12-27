@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * R4.3: Old operations are deprecated when a newer version exists.
+ * Rule R4.3: Old operations are deprecated when a newer version exists.
  * Declare the obsolete API parts to be still available but no longer recommended to be used so that clients have just
  * enough time to upgrade to a newer or alternative version before the API parts they depend on disappear (MAP: Aggressive Obsolescence).
  *
@@ -77,9 +77,9 @@ public class R43OldVersionDeprecated implements Rule {
                 );
             }
         }
+
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
         return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D4, null);
-
     }
 
     private Map<String, Integer> toOperationHighestVersionMap(ApiModel model) {
