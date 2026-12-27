@@ -1,6 +1,8 @@
 package restapiscore.rules.dim4;
 
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.Operation;
+import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.servers.ServerVariable;
 import io.swagger.v3.oas.models.servers.ServerVariables;
@@ -11,8 +13,7 @@ import restapiscore.spec.OperationRef;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class VersionLocatorTest {
     private final ApiModel model = TestUtil.model("rules/R4.2/locator.yaml");
@@ -28,6 +29,10 @@ class VersionLocatorTest {
 
     private ApiModel modelWithServer(String url) {
         return new ApiModel(new OpenAPI().servers(List.of(new Server().url(url))));
+    }
+
+    private OperationRef operationWithPath(String path) {
+        return new OperationRef(PathItem.HttpMethod.GET, path, new PathItem(), new Operation());
     }
 
     @Test
@@ -50,6 +55,22 @@ class VersionLocatorTest {
         assertTrue(VersionLocator.hasPathVersion(operation("/v1/plain")));
         assertFalse(VersionLocator.hasPathVersion(operation("/orders/v1")));
         assertFalse(VersionLocator.hasPathVersion(operation("/none")));
+    }
+
+    @Test
+    void pathVersionNumberIsReadFromTheFirstSegment() {
+        assertEquals(1, VersionLocator.pathVersionNumber(operation("/v1/plain")));
+        assertEquals(2, VersionLocator.pathVersionNumber(operationWithPath("/v2/users")));
+        assertEquals(10, VersionLocator.pathVersionNumber(operationWithPath("/v10/users")));
+        assertEquals(0, VersionLocator.pathVersionNumber(operationWithPath("/v0/users")));
+    }
+
+    @Test
+    void pathVersionNumberIsMinusOneWithoutVersionPrefix() {
+        assertEquals(-1, VersionLocator.pathVersionNumber(operation("/orders/v1")));
+        assertEquals(-1, VersionLocator.pathVersionNumber(operation("/none")));
+        assertEquals(-1, VersionLocator.pathVersionNumber(operationWithPath("/version/users")));
+        assertEquals(-1, VersionLocator.pathVersionNumber(operationWithPath("/")));
     }
 
     @Test

@@ -18,7 +18,7 @@ import java.util.List;
  * Finds the places where an API shows its version, namely a server URL, the path of an operation,
  * a header parameter and a media type. A version is a major version such as {@code v1}
  * (pattern {@code v[0-9]+}). Rule R4.1 asks whether a version is visible anywhere,
- * and rule R4.2 asks which approach each operation uses.
+ * rule R4.2 asks which approach each operation uses, and rule R4.3 compares the version numbers in the path prefix.
  */
 public class VersionLocator {
     private static final String VERSION_PATTERN = "v[0-9]+";
@@ -93,6 +93,23 @@ public class VersionLocator {
      */
     static boolean hasPathVersion(OperationRef op) {
         return firstSegmentIsVersion(op.path());
+    }
+
+    /**
+     * Returns the version number from the first segment of the path of an operation,
+     * e.g., 2 for {@code /v2/users}.
+     *
+     * @param op the operation to be checked
+     * @return the version number, or -1 if the path does not start with a major version
+     */
+    static int pathVersionNumber(OperationRef op) {
+        String pathPrefix = PathSegments.firstSegment(op.path());
+
+        if (pathPrefix == null || !pathPrefix.matches(VERSION_PATTERN)) {
+            return -1;
+        }
+        String versionNumber = StringUtils.substringAfter(pathPrefix, "v");
+        return Integer.parseInt(versionNumber);
     }
 
     /**

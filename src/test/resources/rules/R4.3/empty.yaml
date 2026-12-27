@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: R4.3 empty
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users, the path has no version prefix
+      responses:
+        "200":
+          description: OK
+  /v1/orders:
+    get:
+      summary: List orders, exists only in v1
+      responses:
+        "200":
+          description: OK

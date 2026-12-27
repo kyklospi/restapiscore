@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: R4.3 fail
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /v1/users:
+    get:
+      summary: List users, old version without deprecated
+      responses:
+        "200":
+          description: OK
+  /v2/users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
+  /v1/orders:
+    get:
+      summary: List orders, old version without new version
+      deprecated: true
+      responses:
+        "200":
+          description: OK

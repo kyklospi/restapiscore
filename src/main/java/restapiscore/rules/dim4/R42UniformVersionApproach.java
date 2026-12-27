@@ -57,7 +57,7 @@ public class R42UniformVersionApproach implements Rule {
     private static final RuleCard CARD = new RuleCard(
             RULE_ID, Dimension.D4, "Uniform versioning approach",
             "Microservice API Patterns: Version Identifier",
-            "Each operation with a detectable version uses the same "
+            "Each operation with a detectable version is compliant if it uses the same "
                     + "approach (URI prefix, version header or vendor media type).",
             "Version the whole API in one way instead of mixing URI prefixes, headers and media types.");
 
