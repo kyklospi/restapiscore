@@ -4,6 +4,7 @@ import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.parameters.Parameter;
@@ -55,6 +56,29 @@ public class ApiModel {
 
     public boolean hasInfoVersion() {
         return info().getVersion() != null && !info().getVersion().isBlank();
+    }
+
+    public boolean hasInfoTitle() {
+        return info().getTitle() != null && !info().getTitle().isBlank();
+    }
+
+    public boolean hasInfoDescription() {
+        return info().getDescription() != null && !info().getDescription().isBlank();
+    }
+
+    public boolean hasInfoContact() {
+        Contact contact = info().getContact();
+        return contact != null &&
+                (
+                        (contact.getEmail() != null && !contact.getEmail().isBlank()) ||
+                        (contact.getName() != null && !contact.getName().isBlank()) ||
+                        (contact.getUrl() != null && !contact.getUrl().isBlank())
+                );
+    }
+
+    public boolean hasInfoLicense() {
+        return info().getLicense() != null &&
+                info().getLicense().getName() != null && !info().getLicense().getName().isBlank();
     }
 
     public String title() {

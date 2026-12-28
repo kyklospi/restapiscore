@@ -14,6 +14,7 @@ import restapiscore.rules.dim4.R43OldVersionDeprecated;
 import restapiscore.rules.dim5.R51OperationDescribed;
 import restapiscore.rules.dim5.R52ParameterDescribed;
 import restapiscore.rules.dim5.R53OperationHasExample;
+import restapiscore.rules.dim5.R54InfoDescribed;
 import restapiscore.rules.dim8.R81SuccessWithCacheHeaders;
 
 import java.util.List;
@@ -48,6 +49,7 @@ public class RuleRegistry {
                 new R51OperationDescribed(),
                 new R52ParameterDescribed(),
                 new R53OperationHasExample(),
+                new R54InfoDescribed(),
                 new R81SuccessWithCacheHeaders()
         );
     }

@@ -1,0 +1,7 @@
+openapi: 3.0.3
+info:
+  title: R5.4 partial
+  version: "1.0.0"
+  license:
+    name: MIT
+paths: {}
