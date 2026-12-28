@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: R5.3 fail
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users, the example is only in the schema and is not read
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+                example: Alice
+    post:
+      summary: Create a user, request and response have content but no example
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+              example: Order 1

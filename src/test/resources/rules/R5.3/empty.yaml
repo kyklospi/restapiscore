@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: R5.3 empty
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /ping:
+    get:
+      summary: Ping, the response has no content
+      responses:
+        "200":
+          description: OK
+  /users/{id}:
+    delete:
+      summary: Delete a user, the response has no content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Id of the user
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No Content

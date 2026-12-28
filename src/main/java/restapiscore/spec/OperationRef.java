@@ -2,7 +2,9 @@ package restapiscore.spec;
 
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.parameters.Parameter;
+import io.swagger.v3.oas.models.parameters.RequestBody;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.responses.ApiResponses;
 
@@ -135,6 +137,17 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
             }
         }
         return queryParams;
+    }
+
+    /** Collects all media types from a request body of an operation. */
+    public List<MediaType> operationReqBodyMediaTypes() {
+        List<MediaType> mediaTypes = new ArrayList<>();
+
+        RequestBody requestBody = operation.getRequestBody();
+        if (requestBody != null && requestBody.getContent() != null) {
+           mediaTypes.addAll(requestBody.getContent().values());
+        }
+        return mediaTypes;
     }
 
     /** Collects all parameters from a path item. */

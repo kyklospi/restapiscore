@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: R5.3 pass
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+              example:
+                - Alice
+                - Bob
+    post:
+      summary: Create a user
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              simple:
+                value:
+                  name: Alice
+      responses:
+        "201":
+          description: Created
+  /users/{id}:
+    get:
+      summary: Get a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Id of the user
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/User"
+components:
+  responses:
+    User:
+      description: A user
+      content:
+        application/json:
+          schema:
+            type: object
+          example:
+            name: Alice
