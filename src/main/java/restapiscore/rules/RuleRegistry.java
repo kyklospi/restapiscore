@@ -16,6 +16,7 @@ import restapiscore.rules.dim5.R52ParameterDescribed;
 import restapiscore.rules.dim5.R53OperationHasExample;
 import restapiscore.rules.dim5.R54InfoDescribed;
 import restapiscore.rules.dim6.R61NoAccessTokenInQuery;
+import restapiscore.rules.dim6.R62SecuredOperationWith401And403;
 import restapiscore.rules.dim8.R81SuccessWithCacheHeaders;
 
 import java.util.List;
@@ -52,6 +53,7 @@ public class RuleRegistry {
                 new R53OperationHasExample(),
                 new R54InfoDescribed(),
                 new R61NoAccessTokenInQuery(),
+                new R62SecuredOperationWith401And403(),
                 new R81SuccessWithCacheHeaders()
         );
     }

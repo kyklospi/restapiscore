@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: R6.2 fail
+  version: "1.0.0"
+security:
+  - bearerAuth: []
+paths:
+  /users:
+    get:
+      summary: Global security, documents only 401, violation
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+    post:
+      summary: Global security, documents only 403, violation
+      responses:
+        "201":
+          description: Created
+        "403":
+          description: Forbidden
+  /orders:
+    get:
+      summary: Security on the operation, documents neither 401 nor 403, violation
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+  /orders/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Id of the order
+        schema:
+          type: string
+    get:
+      summary: A 4XX range key does not count, violation
+      responses:
+        "200":
+          description: OK
+        4XX:
+          description: Client error
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

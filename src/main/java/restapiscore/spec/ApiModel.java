@@ -19,7 +19,7 @@ import java.util.Map;
  * Data transfer object for a parsed OpenAPI document together with its operations.
  *
  * <p>Operations are collected in a list for easy iteration, and each operation is wrapped in an {@link OperationRef}
- * that provides the HTTP method, path template, enclosing path item.
+ * that provides the HTTP method, path template, and enclosing path item.
  */
 public class ApiModel {
     private final OpenAPI openApi;
@@ -101,6 +101,14 @@ public class ApiModel {
 
     public List<OperationRef> operations(PathItem.HttpMethod method) {
         return operations.stream().filter(op -> op.method() == method).toList();
+    }
+
+    /**
+     * Checks if the API document is secured
+     * @return true if the API document contains non-empty security object
+     */
+    public boolean isSecured() {
+        return openApi().getSecurity() != null && !openApi().getSecurity().isEmpty();
     }
 
     /**

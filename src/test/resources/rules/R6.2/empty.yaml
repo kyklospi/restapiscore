@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info:
+  title: R6.2 empty
+  version: "1.0.0"
+paths:
+  /health:
+    get:
+      summary: No security anywhere, so no operation is checked
+      responses:
+        "200":
+          description: OK

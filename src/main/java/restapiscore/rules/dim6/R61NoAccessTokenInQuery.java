@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Rule R6.1: no credentials in the query string.
+ * Rule R6.1: no access token in the query string.
  * The query parameter {@code access_token} is one way to send a token. Tokens in the URL can
  * end up in server logs, browser history and referrer headers. Therefore, it should not be used
  * when the Authorization header can be used (RFC 6750, Section 2.3).
@@ -42,7 +42,7 @@ import java.util.List;
 public class R61NoAccessTokenInQuery implements Rule {
     private static final String RULE_ID = "R6.1";
     private static final RuleCard CARD = new RuleCard(
-            RULE_ID, Dimension.D6, "No credentials in the query string",
+            RULE_ID, Dimension.D6, "No access token in the query string",
             "RFC 6750; OWASP API2",
             "Each operation is compliant if no query parameter is named access_token.",
             "Send credentials in the Authorization header, never in the URL.");

@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: R6.2 pass
+  version: "1.0.0"
+security:
+  - bearerAuth: []
+paths:
+  /users:
+    get:
+      summary: Global security, documents 401 and 403
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+    post:
+      summary: Global security, the default response counts for both codes
+      responses:
+        "201":
+          description: Created
+        default:
+          description: Error
+  /users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Id of the user
+        schema:
+          type: string
+    delete:
+      summary: Security on the operation, documents 401 and 403
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+  /health:
+    get:
+      summary: Public operation, an empty security list switches the global security off, not checked
+      security: []
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
