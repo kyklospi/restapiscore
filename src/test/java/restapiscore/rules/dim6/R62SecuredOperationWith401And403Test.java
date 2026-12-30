@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class R62SecuredOperationWith401And403Test {
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R6.2/" + fileName);
+        URL resource = getClass().getResource("/rules/dim6/R6.2/" + fileName);
         Assertions.assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);

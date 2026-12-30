@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class R21GetHasNoReqBodyTest {
 
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R2.1/" + fileName);
+        URL resource = getClass().getResource("/rules/dim2/R2.1/" + fileName);
         assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);

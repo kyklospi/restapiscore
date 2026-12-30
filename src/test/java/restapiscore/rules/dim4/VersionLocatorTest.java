@@ -16,7 +16,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class VersionLocatorTest {
-    private final ApiModel model = TestUtil.model("rules/R4.2/locator.yaml");
+    private final ApiModel model = TestUtil.model("rules/dim4/R4.2/locator.yaml");
 
     private OperationRef operation(String path) {
         for (OperationRef op : model.operations()) {
@@ -93,7 +93,7 @@ class VersionLocatorTest {
 
     @Test
     void versionOnlyInLaterOperationsIsFound() {
-        ApiModel lateModel = TestUtil.model("rules/R4.2/locator-late.yaml");
+        ApiModel lateModel = TestUtil.model("rules/dim4/R4.2/locator-late.yaml");
         assertTrue(VersionLocator.isVersionVisible(lateModel));
     }
 }

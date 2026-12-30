@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class R51OperationDescribedTest {
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R5.1/" + fileName);
+        URL resource = getClass().getResource("/rules/dim5/R5.1/" + fileName);
         Assertions.assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);

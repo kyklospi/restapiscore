@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class R42UniformVersionApproachTest {
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R4.2/" + fileName);
+        URL resource = getClass().getResource("/rules/dim4/R4.2/" + fileName);
         Assertions.assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);

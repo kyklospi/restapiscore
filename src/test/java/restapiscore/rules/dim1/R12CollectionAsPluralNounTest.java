@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class R12CollectionAsPluralNounTest {
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R1.2/" + fileName);
+        URL resource = getClass().getResource("/rules/dim1/R1.2/" + fileName);
         Assertions.assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);

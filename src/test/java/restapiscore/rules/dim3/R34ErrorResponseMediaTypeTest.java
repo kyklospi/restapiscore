@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class R34ErrorResponseMediaTypeTest {
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R3.4/" + fileName);
+        URL resource = getClass().getResource("/rules/dim3/R3.4/" + fileName);
         Assertions.assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);

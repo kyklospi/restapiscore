@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class R25ClientErrorsFitReqParamsTest {
     private RuleResult run(String fileName) throws Exception {
-        URL resource = getClass().getResource("/rules/R2.5/" + fileName);
+        URL resource = getClass().getResource("/rules/dim2/R2.5/" + fileName);
         Assertions.assertNotNull(resource);
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);
