@@ -38,9 +38,9 @@ class ConfigTest {
 
     @Test
     void thresholdsFromYamlFile() throws Exception {
-        URL configurl = getClass().getResource("/config/test.yaml");
-        Assertions.assertNotNull(configurl);
-        Config config = Config.loadFromYaml(Path.of(configurl.toURI()));
+        URL configUrl = getClass().getResource("/config/test.yaml");
+        Assertions.assertNotNull(configUrl);
+        Config config = Config.loadFromYaml(Path.of(configUrl.toURI()));
 
         assertEquals(0.8, config.thresholds().high());
         assertEquals(0.4, config.thresholds().low());
@@ -48,9 +48,9 @@ class ConfigTest {
 
     @Test
     void thresholdsDefaultFromYamlFileEmpty() throws Exception {
-        URL configurl = getClass().getResource("/config/empty.yaml");
-        Assertions.assertNotNull(configurl);
-        Config config = Config.loadFromYaml(Path.of(configurl.toURI()));
+        URL configUrl = getClass().getResource("/config/empty.yaml");
+        Assertions.assertNotNull(configUrl);
+        Config config = Config.loadFromYaml(Path.of(configUrl.toURI()));
 
         assertEquals(0.9, config.thresholds().high());
         assertEquals(0.5, config.thresholds().low());

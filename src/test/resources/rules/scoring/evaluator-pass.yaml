@@ -1,5 +1,8 @@
 openapi: 3.0.3
 info: {title: Evaluator pass, version: "1"}
+servers:
+  - url: https://api.example.com/
+    description: Production server
 paths:
   /users:
     get:

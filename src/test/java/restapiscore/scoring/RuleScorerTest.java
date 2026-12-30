@@ -27,9 +27,9 @@ class RuleScorerTest {
 
     @Test
     void ruleScoreDefaultThresholds() throws Exception {
-        URL configurl = getClass().getResource("/config/empty.yaml");
-        Assertions.assertNotNull(configurl);
-        Config config = Config.loadFromYaml(Path.of(configurl.toURI()));
+        URL configUrl = getClass().getResource("/config/empty.yaml");
+        Assertions.assertNotNull(configUrl);
+        Config config = Config.loadFromYaml(Path.of(configUrl.toURI()));
 
         assertEquals(Score.TWO, RuleScorer.score(1, 1, config.thresholds()));
         assertEquals(Score.TWO, RuleScorer.score(10, 9, config.thresholds()));
@@ -47,9 +47,9 @@ class RuleScorerTest {
 
     @Test
     void ruleScoreConfigThresholds() throws Exception {
-        URL configurl = getClass().getResource("/config/test.yaml");
-        Assertions.assertNotNull(configurl);
-        Config config = Config.loadFromYaml(Path.of(configurl.toURI()));
+        URL configUrl = getClass().getResource("/config/test.yaml");
+        Assertions.assertNotNull(configUrl);
+        Config config = Config.loadFromYaml(Path.of(configUrl.toURI()));
 
         assertEquals(Score.TWO, RuleScorer.score(10, 8, config.thresholds()));
         assertEquals(Score.ONE, RuleScorer.score(10, 5, config.thresholds()));

@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: R6.3 fail
+  version: "1.0.0"
+servers:
+  - url: http://api.example.com/v1
+    description: Plain HTTP, violation
+  - url: http://localhost:8080
+    description: Local server, no exception for local servers, violation
+
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK

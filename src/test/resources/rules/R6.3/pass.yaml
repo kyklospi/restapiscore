@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: R6.3 pass
+  version: "1.0.0"
+servers:
+  - url: https://api.example.com/v1
+    description: Production server, compliant
+  - url: HTTPS://eu.example.com/v1
+    description: Production server in upper case, the scheme is compared without regard to case, compliant
+  - url: https://api.example.com
+    description: Production server, without version prefix
+
+paths:
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK

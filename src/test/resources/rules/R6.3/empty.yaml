@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: R6.3 empty
+  version: "1.0.0"
+servers:
+  - url: /v1
+    description: Relative URL, skipped
+  - url: "{scheme}://api.example.com/v2"
+    description: Server variable in the URL, skipped
+    variables:
+      scheme:
+        default: https
+paths:
+  /users:
+    get:
+      summary: Every server is skipped, so nothing is checked
+      responses:
+        "200":
+          description: OK

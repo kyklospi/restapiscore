@@ -21,9 +21,9 @@ class R33ErrorSchemaWithCodeAndMessageTest {
         Path file = Path.of(resource.toURI());
         SpecLoader.ParsedResult result = SpecLoader.load(file);
 
-        URL configurl = getClass().getResource("/config/test.yaml");
-        Assertions.assertNotNull(configurl);
-        Config config = Config.loadFromYaml(Path.of(configurl.toURI()));
+        URL configUrl = getClass().getResource("/config/test.yaml");
+        Assertions.assertNotNull(configUrl);
+        Config config = Config.loadFromYaml(Path.of(configUrl.toURI()));
 
         return new R33ErrorSchemaWithCodeAndMessage().evaluate(new ApiModel(result.openApi()), config);
     }
