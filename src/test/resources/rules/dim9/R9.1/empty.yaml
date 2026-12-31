@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: R9.1 empty
+  version: "1.0.0"
+paths:
+  /health:
+    get:
+      summary: Success response without a schema, not checked
+      responses:
+        "200":
+          description: OK
+  /status:
+    get:
+      summary: Only a default response with a schema, not a success response and not checked
+      responses:
+        default:
+          description: Any response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /users/{id}:
+    delete:
+      summary: 204 without a body and an error response with a schema, not checked
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No content
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string

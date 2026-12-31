@@ -32,7 +32,7 @@ class EvaluatorTest {
     @Test
     void passFileHasNoViolationsForAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-pass.yaml");
-        assertEquals(23, results.size());
+        assertEquals(24, results.size());
 
         assertEquals("R1.1", results.getFirst().ruleId());
         assertEquals(Dimension.D1, results.getFirst().dimension());
@@ -166,17 +166,23 @@ class EvaluatorTest {
         assertEquals(1, results.get(21).compliant());
         assertEquals(Score.TWO, results.get(21).score());
 
-        assertEquals("R8.1", results.getLast().ruleId());
-        assertEquals(Dimension.D8, results.getLast().dimension());
-        assertEquals(3, results.getLast().checked());
-        assertEquals(3, results.getLast().compliant());
-        assertEquals(Score.TWO, results.getLast().score());
+        assertEquals("R8.1", results.get(22).ruleId());
+        assertEquals(Dimension.D8, results.get(22).dimension());
+        assertEquals(3, results.get(22).checked());
+        assertEquals(3, results.get(22).compliant());
+        assertEquals(Score.TWO, results.get(22).score());
+
+        assertEquals("R9.1", results.getLast().ruleId());
+        assertEquals(Dimension.D9, results.getLast().dimension());
+        assertEquals(4, results.getLast().checked());
+        assertEquals(0, results.getLast().compliant());
+        assertEquals(Score.ZERO, results.getLast().score());
     }
 
     @Test
     void emptyFileChecksNothingOnAllRules() throws Exception {
         List<RuleResult> results = run("evaluator-empty.yaml");
-        assertEquals(23, results.size());
+        assertEquals(24, results.size());
         assertEquals("R1.1", results.getFirst().ruleId());
 
         assertEquals("R4.1", results.get(12).ruleId());
@@ -189,7 +195,7 @@ class EvaluatorTest {
         assertEquals(0, results.get(18).compliant());
         assertEquals(2, results.get(18).violations().size());
 
-        assertEquals("R8.1", results.getLast().ruleId());
+        assertEquals("R9.1", results.getLast().ruleId());
 
         List<RuleResult> commonResults = results.stream().filter(
                 ruleResult -> !ruleResult.ruleId().equals("R4.1") && !ruleResult.ruleId().equals("R5.4")

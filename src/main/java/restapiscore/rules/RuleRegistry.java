@@ -19,6 +19,7 @@ import restapiscore.rules.dim6.R61NoAccessTokenInQuery;
 import restapiscore.rules.dim6.R62SecuredOperationWith401And403;
 import restapiscore.rules.dim6.R63ServersUseHttps;
 import restapiscore.rules.dim8.R81SuccessWithCacheHeaders;
+import restapiscore.rules.dim9.R91ResponseWithLinks;
 
 import java.util.List;
 
@@ -56,7 +57,8 @@ public class RuleRegistry {
                 new R61NoAccessTokenInQuery(),
                 new R62SecuredOperationWith401And403(),
                 new R63ServersUseHttps(),
-                new R81SuccessWithCacheHeaders()
+                new R81SuccessWithCacheHeaders(),
+                new R91ResponseWithLinks()
         );
     }
 }

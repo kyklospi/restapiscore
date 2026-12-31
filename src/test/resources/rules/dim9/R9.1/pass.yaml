@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: R9.1 pass
+  version: "1.0.0"
+paths:
+  /orders:
+    get:
+      operationId: listOrders
+      summary: Inline links array with a reference to Link, compliant
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  links:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Link'
+  /orders/{id}:
+    get:
+      summary: Property links is a reference to an array schema, compliant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "2XX":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+  /users/{id}:
+    get:
+      summary: OpenAPI links object, compliant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+          links:
+            ListOrders:
+              operationId: listOrders
+components:
+  schemas:
+    Link:
+      type: object
+      properties:
+        href:
+          type: string
+        rel:
+          type: string
+    LinkList:
+      type: array
+      items:
+        $ref: '#/components/schemas/Link'
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        links:
+          $ref: '#/components/schemas/LinkList'

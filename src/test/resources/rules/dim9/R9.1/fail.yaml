@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: R9.1 fail
+  version: "1.0.0"
+paths:
+  /users:
+    get:
+      summary: Response schema has no links property, violation
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+    post:
+      summary: Links items have url instead of href and rel, violation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        url:
+                          type: string
+  /users/{id}:
+    get:
+      summary: Links are in another structure named _links, violation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        href:
+                          type: string
+                        rel:
+                          type: string
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string

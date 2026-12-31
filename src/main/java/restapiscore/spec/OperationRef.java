@@ -82,7 +82,29 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
     }
 
     /**
+     * Collects success responses of an operation as a map with success code as the key.
+     *
+     * @return the collection of success responses of an operation as a map with the success code as key
+     */
+    public Map<String, ApiResponse> successResponses() {
+        Map<String, ApiResponse> successRspMap = new LinkedHashMap<>();
+
+        ApiResponses responses = operation.getResponses();
+        if (responses == null) {
+            return successRspMap;
+        }
+
+        for (Map.Entry<String, ApiResponse> codeRspEntry : responses.entrySet()) {
+            if (codeRspEntry.getKey().startsWith("2")) {
+                successRspMap.put(codeRspEntry.getKey(), codeRspEntry.getValue());
+            }
+        }
+        return successRspMap;
+    }
+
+    /**
      * Collects error responses of an operation as a map with error code as the key.
+     *
      * @return the collection of error responses of an operation as a map with the error code as key
      */
     public Map<String, ApiResponse> errorResponses() {
@@ -93,9 +115,9 @@ public record OperationRef(PathItem.HttpMethod method, String path, PathItem pat
             return errorRspMap;
         }
 
-        for (Map.Entry<String, ApiResponse> statusCodeResponseEntry : responses.entrySet()) {
-            if (statusCodeResponseEntry.getKey().matches(ERROR_CODES_REGEX)) {
-                errorRspMap.put(statusCodeResponseEntry.getKey(), statusCodeResponseEntry.getValue());
+        for (Map.Entry<String, ApiResponse> codeRspEntry : responses.entrySet()) {
+            if (codeRspEntry.getKey().matches(ERROR_CODES_REGEX)) {
+                errorRspMap.put(codeRspEntry.getKey(), codeRspEntry.getValue());
             }
         }
         return errorRspMap;

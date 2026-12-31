@@ -32,6 +32,35 @@ class OperationRefTest {
     }
 
     @Test
+    void successResponsesKeepDocumentOrderAndSkipOthers() {
+        ApiResponses responses = new ApiResponses();
+        responses.addApiResponse("200", new ApiResponse());
+        responses.addApiResponse("500", new ApiResponse());
+        responses.addApiResponse("204", new ApiResponse());
+        responses.addApiResponse("301", new ApiResponse());
+        responses.addApiResponse("404", new ApiResponse());
+        responses.addApiResponse("2XX", new ApiResponse());
+        responses.addApiResponse("default", new ApiResponse());
+        responses.addApiResponse("4XX", new ApiResponse());
+        OperationRef ref = new OperationRef(
+                PathItem.HttpMethod.GET, "/users", new PathItem(), new Operation().responses(responses)
+        );
+
+        List<String> codes = new ArrayList<>(ref.successResponses().keySet());
+
+        assertEquals(List.of("200", "204", "2XX"), codes);
+    }
+
+    @Test
+    void successResponsesAreEmptyWithoutResponses() {
+        OperationRef ref = new OperationRef(
+                PathItem.HttpMethod.GET, "/users", new PathItem(), new Operation()
+        );
+
+        assertTrue(ref.successResponses().isEmpty());
+    }
+
+    @Test
     void errorResponsesKeepDocumentOrderAndSkipOthers() {
         ApiResponses responses = new ApiResponses();
         responses.addApiResponse("200", new ApiResponse());
