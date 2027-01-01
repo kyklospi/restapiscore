@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: R9.2 fail
+  version: "1.0.0"
+paths:
+  /:
+    post:
+      summary: The root path exists, but it has no GET operation
+      responses:
+        "201":
+          description: Created
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK

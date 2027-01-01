@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: R9.2 pass
+  version: "1.0.0"
+paths:
+  /:
+    get:
+      summary: Entry point of the API
+      responses:
+        "200":
+          description: Links to the main resources
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  links:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        href:
+                          type: string
+                        rel:
+                          type: string
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: OK
