@@ -114,7 +114,7 @@ public class R42UniformVersionApproach implements Rule {
         }
 
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
-        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D4, null);
+        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), CARD.dimension(), null);
     }
 
     private Versioning mainVersioning(Map<Versioning, Integer> versioningCounts) {

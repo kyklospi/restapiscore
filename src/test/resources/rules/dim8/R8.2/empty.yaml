@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: R8.2 empty
+  version: "1.0.0"
+paths:
+  /users:
+    get:
+      summary: List users (200 response with Cache-Control only, not checked)
+      responses:
+        "200":
+          description: OK
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+  /users/{id}:
+    get:
+      summary: Get a user (No 200 response, not checked)
+      responses:
+        "404":
+          description: Not found
+    post:
+      summary: Create a user (Not a GET operation, not checked)
+      responses:
+        "200":
+          description: OK
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object

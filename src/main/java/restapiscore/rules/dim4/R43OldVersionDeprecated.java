@@ -79,7 +79,7 @@ public class R43OldVersionDeprecated implements Rule {
         }
 
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
-        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D4, null);
+        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), CARD.dimension(), null);
     }
 
     private Map<String, Integer> toOperationHighestVersionMap(ApiModel model) {

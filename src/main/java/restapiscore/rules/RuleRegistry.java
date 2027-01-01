@@ -19,6 +19,7 @@ import restapiscore.rules.dim6.R61NoAccessTokenInQuery;
 import restapiscore.rules.dim6.R62SecuredOperationWith401And403;
 import restapiscore.rules.dim6.R63ServersUseHttps;
 import restapiscore.rules.dim8.R81SuccessWithCacheHeaders;
+import restapiscore.rules.dim8.R82NotModifiedOnConditionalGet;
 import restapiscore.rules.dim9.R91ResponseWithLinks;
 import restapiscore.rules.dim9.R92EntryPointExists;
 
@@ -59,6 +60,7 @@ public class RuleRegistry {
                 new R62SecuredOperationWith401And403(),
                 new R63ServersUseHttps(),
                 new R81SuccessWithCacheHeaders(),
+                new R82NotModifiedOnConditionalGet(),
                 new R91ResponseWithLinks(),
                 new R92EntryPointExists()
         );

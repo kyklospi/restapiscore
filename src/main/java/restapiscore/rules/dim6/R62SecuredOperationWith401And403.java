@@ -69,7 +69,7 @@ public class R62SecuredOperationWith401And403 implements Rule {
             }
         }
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
-        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D6, null);
+        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), CARD.dimension(), null);
     }
 
     private boolean isSecured(OperationRef op, ApiModel model) {

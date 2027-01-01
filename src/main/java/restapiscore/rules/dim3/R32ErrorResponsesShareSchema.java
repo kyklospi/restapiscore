@@ -74,7 +74,7 @@ public class R32ErrorResponsesShareSchema implements Rule {
             }
         }
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
-        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D3, null);
+        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), CARD.dimension(), null);
     }
 
     private String mostCommonSchemaRef(ApiModel model) {

@@ -63,6 +63,6 @@ public class R31ErrorResponseWithSchema implements Rule {
             }
         }
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
-        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D3, null);
+        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), CARD.dimension(), null);
     }
 }

@@ -89,7 +89,7 @@ public class R91ResponseWithLinks implements Rule {
             }
         }
         Score score = RuleScorer.score(counter.checked(), counter.compliant(), config.thresholds());
-        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), Dimension.D9, null);
+        return new RuleResult(RULE_ID, score, counter.checked(), counter.compliant(), counter.violations(), CARD.dimension(), null);
     }
 
     private Map<String, ApiResponse> successResponsesWithSchema(ApiModel model, Map<String, ApiResponse> successResponses) {

@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info: { title: R8.1 fail, version: "1" }
+paths:
+  /users:
+    get:
+      summary: List users (ETag on the 200 response but no 304 documented)
+      responses:
+        "200":
+          description: A list of users
+          headers:
+            Etag:
+              schema:
+                type: string
+  /users/{id}:
+    get:
+      summary: Get a user (Last-Modified on the 200 response with 304 but with a content)
+      responses:
+        "200":
+          description: A user by id
+          headers:
+            last-modified:
+              schema:
+                type: string
+        "304":
+          description: Not Modified
+          content:
+            application/json:
+              schema:
+                type: object
+  /orders:
+    get:
+      summary: List of orders (Etag on the 200 response with only default response)
+      responses:
+        "200":
+          description: A list of orders
+          headers:
+            ETag:
+              schema:
+                type: string
+        "default":
+          description: default response
+          content:
+            application/json:
+              schema:
+                type: object
